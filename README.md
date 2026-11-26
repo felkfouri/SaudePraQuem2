@@ -103,7 +103,7 @@ Escrito com apoio de inteligência artificial (Claude, da Anthropic), sob direç
 
 ## Como citar
 
-> Kfouri F, Amaral LP, Mota MVP, Santos TR. *A régua da saúde: o que é o QALY, suas vantagens e limitações* [guia interativo]. São Paulo: Faculdade de Medicina da Universidade de São Paulo; 2026. Disponível em: https://felkfouri.github.io/SaudePraQuem2/
+> Kfouri F, Amaral LP, Mota MVP, Santos TR. *A régua da saúde: o que é o QALY, suas vantagens e limitações* [guia interativo]. Versão 1.1. São Paulo: Faculdade de Medicina da Universidade de São Paulo; 2026. Disponível em: https://felkfouri.github.io/SaudePraQuem2/. Acesso em: [data].
 
 ## Autoria
 

@@ -9,7 +9,31 @@ Revisão do texto do site (`index.html`, guia e "Sobre") com propostas de melhor
 
 Se houver críticas reais dos docentes, esta revisão precisa ser refeita com elas.
 
-Os itens estão em ordem de prioridade dentro de cada seção. Onde uma sugestão depende de fonte, o grau de conferência em `FONTES.md` vem indicado.
+## Situação depois da aplicação (26 nov. 2026, versão 1.1)
+
+As correções foram aplicadas no site em 26 nov. 2026 (ver `CHANGELOG.md`). Antes de entrar, cada fato novo foi conferido na fonte e registrado em `FONTES.md` (F125 a F128). Onde a fonte não abriu, o item ficou de fora.
+
+| Item | Situação |
+|---|---|
+| 2.1 Valor de referência sem correção | **Aplicado em parte.** Entrou o que o relatório de 2022 e a diretriz de 2026 dizem (F44, verificada): atualização anual prevista em 2022, regra trocada em 2026. O PIB per capita de 2025 (cerca de R$ 59,7 mil) **não entrou**: o site do IBGE bloqueia leitura automatizada e o número continua parcial (F59). |
+| 2.2 Duas lógicas do limiar | **Aplicado**, com o relatório da Conitec de 2022 (F126, verificada), que descreve oferta e demanda. Soárez e Novaes (2017) não foi citado: o texto não abriu. |
+| 2.3 Incerteza | **Aplicado, com correção desta revisão:** o 0,6% do nirsevimabe é das simulações abaixo de **R$ 120 mil** por QALY, não da referência de R$ 40 mil (F107, F127). |
+| 2.4 Custo não é só preço | Aplicado. |
+| 2.5 AME | **Aplicado.** A frase sobre a exclusão diz "para discussão à parte", como o relatório, sem atribuir motivo. O desfecho foi conferido no Relatório 793: recomendação por maioria, Portaria SCTIE/MS nº 172/2022, acordo de compartilhamento de risco (F128, verificada). |
+| 2.6 ANS | **Não aplicado:** planalto.gov.br e ans.gov.br não abriram; F57 e F58 continuam parciais. |
+| 2.7 Âncora do experimento de escolha | Aplicado (F13, F29). |
+| 2.8 "Utilidade" em rigor | **Não aplicado** (era opcional e não há fato em `FONTES.md`). |
+| 2.9 Limitações 3 e 5 | Aplicado. |
+| 3.1 Origem do QALY | **Aplicado** com Torrance e colaboradores (1972), verificado no PubMed (F125). Klarman e Zeckhauser ficaram de fora (referências parciais). |
+| 3.2, 3.3, 3.5, 3.7 | Aplicados. |
+| 3.4 Limitação 3 | Rótulo retirado e fecho acrescentado. **A citação do National Council on Disability não entrou:** ncd.gov não abriu (R26 parcial). |
+| 3.6 STF | **Não aplicado:** o portal do STF não abriu. Continua a citação verificada pela página da Conitec (F123). |
+| 3.8 Pequenos | O primeiro foi aplicado; o segundo ("1 é a saúde plena"), não, porque o questionário ainda não foi apresentado nesse ponto do texto. |
+| 4.2 Citação | Versão (1.1) e "Acesso em" entraram no site e no README. Programa de pós-graduação e contato (ORCID) dependem dos autores. |
+| 4.3 Memorial §7 | Aplicado. |
+| 1 (Oregon), 4.1, 4.4, 4.5 | Não aplicáveis ao texto do site, ou dependem dos autores. |
+
+Os itens abaixo estão em ordem de prioridade dentro de cada seção. Onde uma sugestão depende de fonte, o grau de conferência em `FONTES.md` vem indicado.
 
 ---
 

@@ -1,5 +1,17 @@
 # Registro de mudanças
 
+## Versão 1.1: revisão do texto (26 nov. 2026)
+
+Correções propostas em `docs/REVISAO.md`, a partir do plano (`PLANO.md`) e dos pareceres do Juiz B. A versão aprovada pela bancada passa a ser a 1.0; a 1.1 não foi rejulgada. Portão rodado de novo em `review/revisao/` (59 verificações, nenhuma falha; 168 verificações de cálculo; 32.400 partidas).
+
+- **Parte 4:** as duas lógicas do limiar (oferta e demanda), com o relatório da Conitec de 2022; o relatório previa atualização anual pelo PIB per capita e a diretriz de 2026 trocou a regra; custo não é só preço; parágrafo sobre incerteza, com o exemplo do nirsevimabe (Relatório 974).
+- **Partes 2 e 3:** origem do QALY com Torrance e colaboradores (1972); "ideia central" no lugar de "principal qualidade"; o experimento de escolha precisa de âncora na morte e na saúde plena; cada pessoa avalia só alguns estados.
+- **Limitações:** AME sem a contradição com a exclusão das ultrarraras e com o desfecho real (incorporação com acordo de compartilhamento de risco); limitação 3 sem o rótulo "autores favoráveis" e com "O debate continua aberto"; ligação entre as limitações 3 e 5; frase da vacina na limitação 7.
+- **Vantagens:** frases absolutas atenuadas ("fica muito difícil comparar"; "em princípio").
+- **Interativo 4:** a nota explica também o caso em que o tratamento poupa dinheiro.
+- **Referências novas no site:** Torrance e colaboradores (1972); Conitec, Relatório 974. Fatos F125 a F128.
+- **Citação:** versão e data de acesso. **Memorial §7:** −0,177 contra −0,176; R$ 40 mil também com o limite de R$ 120 mil.
+
 ## Rodada 5 e fechamento (13 nov. 2026)
 
 **Os quatro juízes aprovaram** a versão do commit `48c056b`, sem item bloqueante ou importante, com o portão automático verde. Triagem em `review/rodada-5/TRIAGEM.md`.

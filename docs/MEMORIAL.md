@@ -51,7 +51,7 @@ Site estático de um arquivo, com três camadas:
 ## 5. Método de construção
 
 1. **Reconhecimento:** levantamento do material de partida e do que seria reutilizado, adaptado ou descartado (`INVENTARIO.md`).
-2. **Checagem de fatos antes da redação:** cada afirmação factual prevista foi buscada em fonte primária (relatório da Conitec de 2022; Diretriz de Avaliação Econômica, 3ª ed., 2026; manual do NICE; arquivos de cálculo da EuroQol; texto das leis americanas; registros do PubMed). O resultado é `FONTES.md`: 124 fatos e 121 referências, cada um com status "verificada", "parcial" ou "não verificada". O que não pôde ser verificado na fonte não é afirmado no site.
+2. **Checagem de fatos antes da redação:** cada afirmação factual prevista foi buscada em fonte primária (relatório da Conitec de 2022; Diretriz de Avaliação Econômica, 3ª ed., 2026; manual do NICE; arquivos de cálculo da EuroQol; texto das leis americanas; registros do PubMed). O resultado é `FONTES.md`: 128 fatos e 121 referências, cada um com status "verificada", "parcial" ou "não verificada". O que não pôde ser verificado na fonte não é afirmado no site.
 3. **Plano** aprovado antes da construção (`PLANO.md`), com título, mapa, fórmulas, três conceitos de jogo e as perguntas de compreensão.
 4. **Construção** em HTML, CSS e JavaScript puros, sem bibliotecas externas.
 5. **Ciclo de revisão** em rodadas (seção 6).
@@ -86,10 +86,10 @@ Depois da aprovação entraram apenas polimentos de redação e documentação, 
 ## 7. Limitações do produto
 
 - Não houve teste com pessoas do público-alvo. A duração do jogo (cerca de 10 minutos) é uma estimativa por contagem de palavras, não uma medição.
-- O artigo original da tarifa brasileira é de acesso fechado: os coeficientes foram conferidos nos arquivos de cálculo da EuroQol e em fontes secundárias concordantes, não no artigo.
+- O artigo original da tarifa brasileira é de acesso fechado: os coeficientes foram conferidos nos arquivos de cálculo da EuroQol e em fontes secundárias concordantes, não no artigo. O pior estado sai −0,177 pela soma dos coeficientes arredondados; a literatura cita −0,176 (`MODELO.md` §2).
 - Parte das leis brasileiras citadas foi conferida por fontes secundárias, porque o portal da legislação estava inacessível durante a checagem; o status de cada fato está em `FONTES.md`.
 - O interativo do EQ-5D usa redação própria, não o instrumento oficial; a escada de time trade-off é uma demonstração, não uma medida válida.
-- "Saúde deslocada" e a conversão do orçamento que sobra em QALYs, no jogo, tratam o valor de referência como custo de oportunidade. É uma hipótese didática, declarada no site.
+- "Saúde deslocada" e a conversão do orçamento que sobra em QALYs, no jogo, tratam o valor de referência como custo de oportunidade, também quando o limite escolhido no interativo é R$ 120 mil. É uma hipótese didática, declarada no site.
 - O jogo simplifica o processo real: não há orçamento fixo por mandato na Conitec, a comissão recomenda e o Ministério decide, e os pesos dos jurados são inventados.
 - Os valores de referência e as normas mudam; o conteúdo reflete a situação de novembro de 2026.
 
