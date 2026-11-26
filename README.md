@@ -49,6 +49,7 @@ docs/BANCADA.md     critérios dos quatro avaliadores simulados
 docs/COMPREENSAO.md cinco perguntas de compreensão para leigos, com gabarito
 docs/DECISOES.md    decisões tomadas e por quê
 docs/IDEIAS.md      ideias que ficaram fora desta entrega
+docs/REVISAO.md     revisão do texto com propostas de melhoria (26 nov. 2026)
 tests/              testes dos cálculos, dos dados e do equilíbrio do jogo, e o portão na página real
 review/rodada-N/    capturas de tela, relatório do portão, pareceres e triagem de cada rodada
 CHANGELOG.md
