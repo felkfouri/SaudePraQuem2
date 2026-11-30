@@ -1,5 +1,18 @@
 # Registro de mudanças
 
+## Refinamento de design (30 nov. 2026)
+
+Passada de acabamento visual guiada pelas regras de três skills de design (Impeccable, Taste Skill e Hallmark). Conteúdo, estrutura, cálculos e jogo não mudaram; o portão continua verde (59 verificações). Capturas novas em `review/design/`; algumas do estado anterior em `review/design/antes/`.
+
+- **Abertura de seção com régua:** o "Parte N" e o rótulo do topo vêm seguidos de uma régua graduada (traço a cada 8 px, maior a cada 40 px), em vez de rótulos em caixa alta espaçada.
+- **Rótulos em caixa normal:** saem as letras maiúsculas espaçadas dos rótulos ("O problema", indicadores, etiquetas "dado real", decisões do jogo). O jornal do fim do mandato mantém o estilo de jornal.
+- **Sem barra lateral em caixa arredondada:** notas, vantagens, limitações, depoimentos e eventos do jogo ganham borda inteira ou fundo tingido. Vantagens e limitações têm o número grande à esquerda.
+- **Sem caixa dentro de caixa:** os indicadores dos interativos e do placar viram números com fio acima; as pautas da reunião são itens separados por fio, como numa ata; os quatro passos do peso e as alternativas deixam de ser cartões.
+- **Estados e superfícies:** hover e pressão em botões, chips e opções de voto; seleção de texto, cursor, barra de rolagem e sublinhado dos links no tom do site; raios de canto em dois valores (`--r-s`, `--r`).
+- **Movimento:** as duas áreas do gráfico de abertura sobem uma vez, sobre contornos já visíveis (nada com movimento reduzido). O medidor da Praça anima `transform`, não `width`.
+- **Pequenas mudanças de texto da interface:** "Guia interativo · Avaliação econômica em saúde" → "Guia interativo de avaliação econômica em saúde"; "Experimente · N de 4" → "Interativo N de 4"; "A régua da saúde · Jogo" → "Jogo do guia A régua da saúde"; "1 = saúde plena · 0 = morte" → "1 = saúde plena; 0 = morte"; no jogo, "· marcado:" → "; marcado:", "· reunião N" → "(reunião N)", "partida nº X · normal" → "partida nº X, normal". As setas de texto (←, ↑) viraram ícones desenhados em SVG.
+- Regras de CSS sem uso (`.card` e derivadas) removidas.
+
 ## Rodada 5 e fechamento (13 nov. 2026)
 
 **Os quatro juízes aprovaram** a versão do commit `48c056b`, sem item bloqueante ou importante, com o portão automático verde. Triagem em `review/rodada-5/TRIAGEM.md`.
