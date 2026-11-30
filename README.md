@@ -18,10 +18,11 @@ Pessoas sem formação em economia da saúde: usuários do SUS, conselheiros de 
 - **Qual é o seu peso?:** uma escada de troca de tempo (time trade-off) que compara o peso do leitor com o da tarifa.
 - **Quanto custa um QALY?:** custo e QALYs do tratamento novo contra o atual; custo por QALY, dominância, plano de custo-efetividade, saúde deslocada.
 - **Plenário:** o jogador integra um comitê de incorporação por três reuniões (ou quatro, ou seis). A primeira é jogada sem a régua (só custo e depoimentos); nas seguintes, cada pedido traz custo, QALYs e um depoimento que expõe o que a conta não vê, ou em que ela acerta contra a pressão. Três jurados (Contador, Ouvidora, Praça) sem nota única, jornal no fim, três dificuldades, tutorial e partidas reproduzíveis por código. Cerca de 10 minutos na partida padrão.
+- **Para ler melhor:** sumário das sete partes no topo; uma régua de leitura que acompanha a rolagem nas telas largas (clicar numa parte ou arrastar leva até lá); a referência completa na margem, ao lado da citação; termos do glossário que abrem a definição ao toque quando reaparecem; versão de impressão só com o texto.
 
 ## Como usar
 
-É um único arquivo estático, sem build e sem dependências (as fontes vêm do Google Fonts; sem rede, o navegador usa as do sistema).
+É um site estático, sem build e sem dependências: `index.html` e as fontes em `fonts/` (Bricolage Grotesque e Source Serif 4, licença OFL), além da imagem de compartilhamento `og.png`. Funciona sem rede.
 
 - **Direto no navegador:** abra `index.html` com duplo clique.
 - **Servidor local** (opcional):
@@ -38,6 +39,8 @@ Pessoas sem formação em economia da saúde: usuários do SUS, conselheiros de 
 
 ```
 index.html          guia + interativos + jogo (HTML, CSS e JS num arquivo)
+fonts/              as duas famílias de letra do site (woff2) e as licenças OFL
+og.png              imagem de compartilhamento (WhatsApp, redes); docs/og-fonte.html gera de novo
 docs/PLANO.md       o plano aprovado: mapa do site, fórmulas, conceitos de jogo
 docs/MODELO.md      as fórmulas de cada interativo, com exemplos calculados à mão
 docs/JOGO.md        regras, dados e jurados do Plenário; como acrescentar pautas
@@ -51,6 +54,7 @@ docs/DECISOES.md    decisões tomadas e por quê
 docs/IDEIAS.md      ideias que ficaram fora desta entrega
 tests/              testes dos cálculos, dos dados e do equilíbrio do jogo, e o portão na página real
 review/rodada-N/    capturas de tela, relatório do portão, pareceres e triagem de cada rodada
+review/design*/     capturas e portão das rodadas de design
 CHANGELOG.md
 ```
 
