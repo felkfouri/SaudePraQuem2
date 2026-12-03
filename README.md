@@ -52,6 +52,7 @@ docs/BANCADA.md     critérios dos quatro avaliadores simulados
 docs/COMPREENSAO.md cinco perguntas de compreensão para leigos, com gabarito
 docs/DECISOES.md    decisões tomadas e por quê
 docs/IDEIAS.md      ideias que ficaram fora desta entrega
+docs/REVISAO.md     revisão do texto com propostas de melhoria (26 nov. 2026)
 tests/              testes dos cálculos, dos dados e do equilíbrio do jogo, e o portão na página real
 review/rodada-N/    capturas de tela, relatório do portão, pareceres e triagem de cada rodada
 review/design*/     capturas e portão das rodadas de design
@@ -106,7 +107,7 @@ Escrito com apoio de inteligência artificial (Claude, da Anthropic), sob direç
 
 ## Como citar
 
-> Kfouri F, Amaral LP, Mota MVP, Santos TR. *A régua da saúde: o que é o QALY e como ele ajuda o SUS a decidir* [guia interativo]. São Paulo: Faculdade de Medicina da Universidade de São Paulo; 2026. Disponível em: https://felkfouri.github.io/SaudePraQuem2/
+> Kfouri F, Amaral LP, Mota MVP, Santos TR. *A régua da saúde: o que é o QALY e como ele ajuda o SUS a decidir* [guia interativo]. Versão 1.1. São Paulo: Faculdade de Medicina da Universidade de São Paulo; 2026. Disponível em: https://felkfouri.github.io/SaudePraQuem2/. Acesso em: [data].
 
 ## Autoria
 

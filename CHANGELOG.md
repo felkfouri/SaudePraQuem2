@@ -1,5 +1,13 @@
 # Registro de mudanças
 
+## Consolidação dos branches (3 dez. 2026)
+
+Os dois branches que não tinham entrado no `main` foram mesclados sobre a versão atual:
+
+- `claude/serene-cori-nkk3h7`: melhorias do Plenário (16 nov.; entrada abaixo). Na tela final, a frase sobre a nota do Contador sem incorporar nada foi encurtada para a partida padrão continuar dentro de 1.500 palavras (1.496).
+- `claude/zealous-feynman-re23u7`: revisão do texto, versão 1.1 (26 nov.; entrada abaixo). Feita sobre a versão de 16 nov.; as 18 edições do site foram reaplicadas sobre o texto atual, com o título atual na citação, sem a referência de Cookson (retirada no ajuste ao parecer) e com a numeração atual das limitações no texto, no `FONTES.md` e nesta lista. `docs/REVISAO.md` ganhou uma nota sobre a numeração antiga.
+- Testes: 314 verificações de cálculo, 9 pautas, 32.400 partidas sem falhas; portão na página real verde (63 verificações).
+
 ## Leitura e rolagem (30 nov. 2026)
 
 Segunda rodada de design. Conteúdo do guia e regras do jogo sem mudança. O portão ganhou quatro verificações (abertura, glossário ao toque, notas de margem, régua de leitura); 63 de 63 verdes. Capturas em `review/design-2/`.
@@ -29,6 +37,19 @@ Passada de acabamento visual guiada pelas regras de três skills de design (Impe
 - **Movimento:** as duas áreas do gráfico de abertura sobem uma vez, sobre contornos já visíveis (nada com movimento reduzido). O medidor da Praça anima `transform`, não `width`.
 - **Pequenas mudanças de texto da interface:** "Guia interativo · Avaliação econômica em saúde" → "Guia interativo de avaliação econômica em saúde"; "Experimente · N de 4" → "Interativo N de 4"; "A régua da saúde · Jogo" → "Jogo do guia A régua da saúde"; "1 = saúde plena · 0 = morte" → "1 = saúde plena; 0 = morte"; no jogo, "· marcado:" → "; marcado:", "· reunião N" → "(reunião N)", "partida nº X · normal" → "partida nº X, normal". As setas de texto (←, ↑) viraram ícones desenhados em SVG.
 - Regras de CSS sem uso (`.card` e derivadas) removidas.
+
+## Versão 1.1: revisão do texto (26 nov. 2026)
+
+Correções propostas em `docs/REVISAO.md`, a partir do plano (`PLANO.md`) e dos pareceres do Juiz B. A versão aprovada pela bancada passa a ser a 1.0; a 1.1 não foi rejulgada. Portão rodado de novo em `review/revisao/`, sobre a versão de 16 nov., (59 verificações, nenhuma falha; 168 verificações de cálculo; 32.400 partidas).
+
+- **Parte 4:** as duas lógicas do limiar (oferta e demanda), com o relatório da Conitec de 2022; o relatório previa atualização anual pelo PIB per capita e a diretriz de 2026 trocou a regra; custo não é só preço; parágrafo sobre incerteza, com o exemplo do nirsevimabe (Relatório 974).
+- **Partes 2 e 3:** origem do QALY com Torrance e colaboradores (1972); "ideia central" no lugar de "principal qualidade"; o experimento de escolha precisa de âncora na morte e na saúde plena; cada pessoa avalia só alguns estados.
+- **Limitações:** AME sem a contradição com a exclusão das ultrarraras e com o desfecho real (incorporação com acordo de compartilhamento de risco); limitação 2 sem o rótulo "autores favoráveis" e com "O debate continua aberto"; ligação entre as limitações 2 e 4; frase da vacina na limitação 6.
+- **Vantagens:** frases absolutas atenuadas ("fica muito difícil comparar"; "em princípio").
+- **Interativo 4:** a nota explica também o caso em que o tratamento poupa dinheiro.
+- **Referências novas no site:** Torrance e colaboradores (1972); Conitec, Relatório 974. Fatos F125 a F128.
+- **Citação:** versão e data de acesso. **Memorial §7:** −0,177 contra −0,176; R$ 40 mil também com o limite de R$ 120 mil.
+- Escrita sobre a versão de 16 nov.; reaplicada em 3 dez. sobre a versão atual (numeração das limitações já ajustada nesta lista).
 
 ## Ajuste ao parecer do docente (19 nov. 2026)
 

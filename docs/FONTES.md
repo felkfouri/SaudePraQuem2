@@ -108,6 +108,14 @@ Auditoria do texto do guia (`index.html`, de `#guia` até `#sobre`) e dos textos
 | jogo (PAUTAS, `insp`) | "O antigo critério de fim de vida e o atual modificador de gravidade do NICE" | F66, F67 | parcial (a substituição) |
 | jogo (PAUTAS, `insp`) | Artroplastia de quadril, "uma das cirurgias com melhor custo por QALY na literatura" | F110 | verificada só para um estudo (US$ 7.307 por QALY aos 80 anos); o superlativo não tem fato |
 | jogo (PAUTAS) | Ansiedade e depressão são uma das cinco perguntas do questionário | F7 | verificada |
+| `#qaly` (revisão de 26 nov. 2026) | A ideia de ajustar anos de vida pela qualidade aparece no começo dos anos 1970 (Torrance e colaboradores, 1972); um artigo de 1977 ajudou a levá-la às análises de custo-efetividade (Weinstein e Stason) | F125, F4 | verificada (registros do PubMed). Substitui "A ideia tomou forma nos anos 1970" |
+| `#peso` (revisão) | Cada pessoa avalia só alguns estados | F16, F25 | verificada (7 estados por respondente em Santos 2016) |
+| `#peso` (revisão) | O DCE precisa ser ancorado na morte e na saúde plena, em geral com troca de tempo; a tarifa brasileira Y-3L fez isso | F13, F29 | verificada |
+| `#decisao` (revisão) | Limiar pelo lado da oferta e da demanda; o relatório da Conitec descreve os dois e diz que só o da oferta pode ser estimado com dados do sistema | F126 | verificada |
+| `#decisao` (revisão) | O relatório de 2022 previa atualização anual pelo PIB per capita; a diretriz de 2026 trocou a regra e repete os valores | F44 | verificada |
+| `#decisao` (revisão) | Análise de incerteza: nirsevimabe, 0,6% das simulações abaixo de R$ 120 mil por QALY | F107, F127 | verificada |
+| `#lim-5` (revisão) | AME: recomendação por maioria e incorporação para bebês de até 6 meses, com acordo de compartilhamento de risco (parcelas canceladas em caso de morte ou ventilação permanente; uma parcela depende de ganho motor) | F128 | verificada |
+| `#lim-4` (revisão) | Pesos mais altos diminuem a dupla penalização e também o ganho de tratamentos que melhoram a qualidade | — | consequência aritmética da fórmula (F1); sem fato novo |
 
 ## Parte A — Fatos
 
@@ -402,6 +410,18 @@ Auditoria do texto do guia (`index.html`, de `#guia` até `#sobre`) e dos textos
 **F123.** Supremo Tribunal Federal e medicamentos fora das listas do SUS: a página "Judicialização" da Conitec lista seis condições fixadas pelo Supremo; a segunda é provar "que a decisão da Conitec de não incluir o medicamento nas listas do SUS é ilegal, que não houve pedido de inclusão ou houve demora excessiva na sua análise" (reconferida pelo construtor em 13 nov. 2026, depois dos pareceres da rodada 4). — *Fonte:* https://www.gov.br/conitec/pt-br/judicializacao (conferida pelo Juiz D nas rodadas 2 a 5). — *Status:* verificada. O site não afirma data nem cronologia.
 
 **F124.** Consulta pública: a página "Consultas públicas" da Conitec diz que qualquer cidadão pode participar, por formulário eletrônico (conferida pelo Juiz D na rodada 3). — *Status:* verificada.
+
+### 22. Acréscimos da revisão de 26 nov. 2026
+
+Conferidos nesta data. O Relatório 793 e o relatório de limiares foram baixados de novo do gov.br; o Relatório 974, também.
+
+**F125.** Torrance, Thomas e Sackett (1972) descrevem "a linear health utility scale ... that allows assignment of utility values to health states for any disease or treatment program" e um modelo que ordena programas pela razão efetividade/custo. — *Fonte:* R44 (registro e resumo no PubMed, PMID 5044699, PMCID PMC1067402; sem DOI no registro). — *Status:* verificada.
+
+**F126.** O relatório da Conitec de 2022 distingue os métodos "pautada na demanda (também representada por v) ou na oferta (também representada por k)": o lado da demanda "diz respeito aos anseios sociais ... depende de como os indivíduos e a sociedade valorizam a saúde"; o da oferta, "à eficiência ou produtividade do sistema". E: "observa-se que a visão da oferta seria a única que poderia ser obtida empiricamente". — *Fonte:* R1 (p. PDF 12). — *Status:* verificada.
+
+**F127.** Relatório nº 974 (nirsevimabe), título completo: "Nirsevimabe para a prevenção de infecção do trato respiratório inferior associado ao Vírus Sincicial Respiratório para bebês prematuros ou portadores de comorbidades" (fev. 2025). Trecho: "RCEI de R$ 212.320,00 por QALY, com apenas 0,6% das simulações abaixo do limiar de R$ 120 mil/QALY". — *Fonte:* R12 (p. PDF 10 e 42). — *Status:* verificada (completa F107).
+
+**F128.** AME tipo I (Relatório 793): na 115ª reunião, em 1º dez. 2022, o Plenário deliberou "por maioria simples, recomendar a incorporação ao SUS do onasemnogeno abeparvoveque para o tratamento de pacientes pediátricos com até 6 meses de idade com AME tipo I em que estejam fora de ventilação mecânica invasiva acima de 16 horas por dia, conforme protocolo estabelecido pelo Ministério da Saúde e Acordo de Compartilhamento de Risco" (p. PDF 97). Decisão: Portaria SCTIE/MS nº 172, de 6 dez. 2022, "Incorporar ... conforme protocolo ... e Acordo de Compartilhamento de Risco" (p. PDF 98). Proposta do acordo: parcelas de 50%, 30% e 20% (na infusão, aos 12 e aos 24 meses), com "cancelamento das parcelas de pagamento faltantes" em caso de morte ou "necessidade de ventilação invasiva permanente"; a 2ª parcela exige ganho de 4 pontos ou mais na escala CHOP-INTEND e a 3ª, manutenção ou ganho (p. PDF 83–84 e 94). O relatório registra que a análise considerada adequada na decisão final equalizou as sobrevidas e resultou em economia em 8 anos (p. PDF 97); o site não usa esse dado. — *Fonte:* R11. — *Status:* verificada. Substitui, quanto à incorporação, o "parcial" de F106; a "não ampliação em 2025" continua parcial e não é usada.
 
 ## Parte B — Referências
 
