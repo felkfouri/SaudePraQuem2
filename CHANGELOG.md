@@ -1,5 +1,22 @@
 # Registro de mudanças
 
+## Leitura e rolagem (30 nov. 2026)
+
+Segunda rodada de design. Conteúdo do guia e regras do jogo sem mudança. O portão ganhou quatro verificações (abertura, glossário ao toque, notas de margem, régua de leitura); 63 de 63 verdes. Capturas em `review/design-2/`.
+
+- **Régua de leitura:** nas telas a partir de 1240 px, uma régua fixa na margem esquerda acompanha a rolagem. As sete partes são marcas numeradas (o nome aparece ao passar o mouse), os quatro interativos são losangos, e um cursor mostra onde o leitor está. Clicar numa marca leva à parte; clicar ou arrastar na régua rola a página. Nas telas menores, a linha de progresso da barra virou uma régua com as partes marcadas.
+- **Aberturas que se desenham:** a régua ao lado do "Parte N" se desenha quando entra na tela (nada com movimento reduzido).
+- **Sumário no topo:** as sete partes com uma linha sobre cada uma, como marcas de uma régua; glossário, referências, jogo e sobre logo abaixo.
+- **Abertura interativa:** o gráfico tempo × qualidade cresceu e o retângulo claro muda com dois controles ou arrastando o canto; a frase embaixo dá a conta e compara com um ano de saúde plena.
+- **Limitações lado a lado:** nas telas largas, à esquerda o problema e o exemplo; à direita a resposta de quem defende (em fundo tingido) e o que se faz na prática.
+- **Notas de margem:** nas telas a partir de 1180 px, a primeira citação de cada referência numa seção mostra a referência completa na margem. A coluna de leitura passou a ficar à esquerda em todas as seções.
+- **Glossário ao toque:** quando um termo do glossário reaparece numa parte posterior (custo de oportunidade, limiar, tarifa, Conitec, NICE e outros, 16 ao todo), a primeira ocorrência em cada parte abre a definição ali mesmo.
+- **Números:** a IBM Plex Mono saiu; valores, tabelas e contas usam os algarismos tabulares da Bricolage Grotesque.
+- **Fontes no próprio site** (`fonts/`, com as licenças OFL), sem Google Fonts.
+- **Compartilhamento:** imagem `og.png` e etiquetas Open Graph; ícone da aba.
+- **Impressão:** só o texto, sem interativos nem jogo, cada parte em página nova, links externos por extenso.
+- **Testes:** `tests/calc.js` exigia o trecho que carregava o Google Fonts sem travar a página (`media="print" onload=`); com as fontes locais, passa a exigir `font-display:swap` e nenhuma folha de estilo externa. Mesma intenção, outro meio.
+
 ## Refinamento de design (30 nov. 2026)
 
 Passada de acabamento visual guiada pelas regras de três skills de design (Impeccable, Taste Skill e Hallmark). Conteúdo, estrutura, cálculos e jogo não mudaram; o portão continua verde (59 verificações). Capturas novas em `review/design/`; algumas do estado anterior em `review/design/antes/`.

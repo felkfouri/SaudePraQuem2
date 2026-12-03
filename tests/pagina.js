@@ -8,7 +8,8 @@
    6. acessibilidade (axe-core): nenhuma violação séria ou crítica, no guia e em quatro telas do jogo, tema claro e escuro;
    7. capturas de tela de cada seção e de três momentos do jogo, nas duas larguras;
    8. peso e tempo de carga.
-   9. o jogo padrão cabe em 10 minutos de leitura (até 1.500 palavras) e os gráficos têm letra legível no celular.
+   9. o jogo padrão cabe em 10 minutos de leitura (até 1.500 palavras) e os gráficos têm letra legível no celular;
+   10. abertura, glossário ao toque, referências na margem e régua de leitura respondem.
    Uso: node tests/pagina.js [pasta de saída=review/rodada-1]
    Para usar outro Chromium: CHROMIUM_PATH=/caminho/do/chrome. Escreve <pasta>/portao.md e termina com código 0 se tudo passar. */
 const {chromium}=require('playwright');
@@ -132,6 +133,14 @@ async function jogar(page,seed,estrategia,shots,longa){
       await page.click('#rcPresets [data-p="abaixo"]');await page.fill('#rcCn','26.000');ok(await texto(page,'#rcR')==='R$ 20.000','Custo por QALY: "26.000" é lido como vinte e seis mil');
       await page.fill('#rcEn','5');await page.fill('#rcCn','5.000');ok((await texto(page,'#rcSelo')).includes('Dominante'),'Custo por QALY: mesma saúde e mais barato é dominante');
       await page.fill('#rcEn','1.050');await page.fill('#rcCn','26.000');await page.fill('#rcEn','5,5');await page.fill('#rcCn','abc');ok((await texto(page,'#rcErro')).length>10,'Custo por QALY: texto inválido mostra aviso');await page.click('#rcPresets [data-p="abaixo"]');
+      // ---- abertura: o retângulo claro responde aos controles
+      await page.evaluate(()=>{const a=document.getElementById('hAnos'),q=document.getElementById('hQual');a.value='3';q.value='0.5';a.dispatchEvent(new Event('input'));});
+      {const f=await texto(page,'#heroFrase');ok(f.startsWith('3 anos × 0,5 = 1,5 QALY'),'Abertura: 3 anos × 0,5 = 1,5 QALY ("'+f+'")');}
+      // ---- glossário ao toque: o termo abre a definição; Esc fecha
+      {const nT=await page.locator('.termo').count(),t=page.locator('.termo').first();await t.scrollIntoViewIfNeeded();await t.click();
+       const gp=await page.evaluate(()=>{const p=document.getElementById('glossPop');return p.matches(':popover-open')?p.innerText:'';});
+       await page.keyboard.press('Escape');const fechou=await page.evaluate(()=>!document.getElementById('glossPop').matches(':popover-open'));
+       ok(nT>=10&&gp.length>40&&fechou,'Glossário ao toque: '+nT+' termos marcados; o primeiro abre a definição e Esc fecha');}
       // ---- links internos
       const soltos=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(id=>id&&!document.getElementById(id)));
       ok(soltos.length===0,'links internos: '+(soltos.length?'sem destino: '+[...new Set(soltos)].join(', '):await page.locator('a[href^="#"]').count()+' âncoras, todas com destino'));
@@ -148,6 +157,11 @@ async function jogar(page,seed,estrategia,shots,longa){
       await page.keyboard.press('Tab');await page.keyboard.press('Tab');
       const foco=await page.evaluate(()=>{const s=getComputedStyle(document.activeElement);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=2;});
       ok(foco,'teclado: foco visível (contorno de 2 px) nos links');
+      // ---- telas largas: referências na margem e régua de leitura
+      {const lados=await page.evaluate(()=>[...document.querySelectorAll('.lado')].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&r.right<=innerWidth;}).length);
+       ok(lados>=5,'1280 px: '+lados+' referências completas na margem, ao lado das citações');
+       await page.click('#regua .rl-marca[data-i="5"]');await page.waitForTimeout(300);
+       ok(await page.evaluate(()=>Math.abs(document.getElementById('limitacoes').getBoundingClientRect().top)<120),'1280 px: clicar na marca 6 da régua de leitura leva às Limitações');}
       await page.goto('about:blank');await page.goto(URL+'#jogo');await page.focus('#gBegin');await page.keyboard.press('Enter');await page.waitForSelector('#gFechar');
       const n=await page.locator('#gameLeft .caso').count();
       for(let k=0;k<n;k++){await page.focus('#gameLeft input[name="v'+k+'"][value="1"]');await page.keyboard.press('Space');await page.keyboard.press('ArrowRight');}

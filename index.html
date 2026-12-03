@@ -5,10 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A régua da saúde: o que é o QALY</title>
 <meta name="description" content="Guia interativo sobre o QALY, a medida que ajuda o SUS a decidir o que paga: o que é, de onde vêm os pesos, como vira decisão, vantagens e limitações. Com quatro interativos e o jogo Plenário.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="A régua da saúde: o que é o QALY">
+<meta property="og:description" content="A medida que ajuda o SUS a decidir o que paga: o que é, como vira decisão, vantagens e limitações. Guia interativo com o jogo Plenário.">
+<meta property="og:url" content="https://felkfouri.github.io/SaudePraQuem2/">
+<meta property="og:image" content="https://felkfouri.github.io/SaudePraQuem2/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A régua da saúde: dois retângulos de mesma área, um ano com saúde plena e dois anos com metade da qualidade, valem os dois 1 QALY.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1716" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b6b'/%3E%3Cpath d='M6 22h20M8 22v-5M12 22v-3M16 22v-7M20 22v-3M24 22v-5' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- fontes no próprio site (fonts/, licença OFL): sem depender do Google e sem troca de letra no primeiro carregamento -->
+<script>/* pré-carrega as duas fontes principais quando o site é servido por http(s); aberto direto do disco, o navegador recusa o pré-carregamento */
+if(/^https?:$/.test(location.protocol))['bricolage-latin','source-serif-4-latin'].forEach(f=>{const l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href='fonts/'+f+'.woff2';document.head.appendChild(l);});</script>
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/source-serif-4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/source-serif-4-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 /* Layout: um ensaio em coluna única (68ch) com um "laboratório" de largura total no meio; cada seção separada por faixas leves.
    Cores só via variáveis: o tema escuro segue o sistema, ou é forçado com <html data-theme="dark|light">. */
 :root{
@@ -30,7 +49,8 @@
   --q1:#0f6b6b; --q2:#3c8a86; --q3:#6ea8a3; --q4:#a3c7c2; --q5:#d2e4e1;
   --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --mono:"IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --num:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;   /* números: algarismos tabulares, alinhados */
+  --col:36rem;         /* coluna de leitura: cerca de 68 caracteres no corpo de 17 px */
   --r-s:6px;           /* raio: campos, etiquetas pequenas */
   --r:10px;            /* raio: painéis e blocos */
   --ease:cubic-bezier(.16,1,.3,1);   /* saída exponencial: rápida no começo, macia no fim */
@@ -61,11 +81,15 @@ img{max-width:100%}
 html,body{overflow-x:clip}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;margin:0;caret-color:var(--accent);scrollbar-color:var(--line) var(--bg);font-variant-numeric:oldstyle-nums proportional-nums}
 ::selection{background:color-mix(in srgb,var(--accent) 28%,transparent);color:var(--fg)}
-input,select,textarea,.conta,table,.tile,.val,.n,.g,.big,.cost,svg text{font-variant-numeric:lining-nums tabular-nums}
+input,select,textarea,.conta,table,.tile,.val,.n,.g,.big,.cost,.pct,.qprog,.of,.gstat,.sobra b,.st b,.dy,svg text{font-variant-numeric:lining-nums tabular-nums}
 .band{padding-block:3.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .band.alt{background:var(--bg-2)}
 .wrap{max-width:1080px;margin-inline:auto}
-.prose{max-width:68ch}
+.prose{max-width:var(--col)}
+.band{display:flow-root}
+.wrap.prose{max-width:1080px}
+.wrap.prose>*{max-width:var(--col)}
+.wrap.prose>.lim{max-width:none;clear:both}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:800;letter-spacing:-.02em}
 h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.01em;margin-bottom:1rem}
@@ -84,7 +108,7 @@ a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
 .lead{font-size:1.25rem;line-height:1.5;color:var(--fg);max-width:60ch}
 .hero{padding-block:4.5rem 3rem}
 .hero .wrap{display:grid;gap:2rem;grid-template-columns:1fr;align-items:end}
-@media(min-width:860px){.hero .wrap{grid-template-columns:1.2fr .8fr}}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.1fr .9fr;column-gap:3rem}}
 .hero-art{max-width:100%;display:block}
 .hero-art .molde{fill:none;stroke:var(--line);stroke-dasharray:3 3}
 @media (prefers-reduced-motion:no-preference){
@@ -95,9 +119,36 @@ a:hover{text-decoration-color:currentColor;text-decoration-thickness:2px}
 @media(max-width:560px){.hero .eyebrow{flex-wrap:wrap;row-gap:.4rem}.hero .eyebrow::after{flex:1 0 100%;margin:0}}
 @keyframes sobe{from{transform:scaleY(0)}to{transform:none}}
 @keyframes surge{from{opacity:0}to{opacity:1}}
-.toc{display:flex;flex-wrap:wrap;gap:.5rem .9rem;margin-top:1.6rem;font-family:var(--display);font-size:.9rem}
-.toc a{color:var(--muted);text-decoration-color:var(--line)}
-.toc a:hover{color:var(--accent);text-decoration-color:currentColor}
+/* sumário: as sete partes como marcas de uma régua */
+.sumario{grid-column:1/-1;margin-top:1.4rem}
+.sumario ol{list-style:none;margin:0;padding:0;display:grid}
+.sumario li{min-width:0}
+.sumario li a{display:grid;grid-template-columns:2.1rem 1fr;column-gap:.5rem;padding:.75rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--fg)}
+.sumario .n{grid-row:1/span 2;font-family:var(--display);font-weight:800;font-size:1.55rem;line-height:1;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:lining-nums}
+.sumario .tt{font-family:var(--display);font-weight:700;font-size:1rem;line-height:1.25}
+.sumario .ds{font-family:var(--display);font-size:.86rem;line-height:1.35;color:var(--muted)}
+.sumario a:hover .tt{color:var(--accent)}
+.sumario .extras{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin:1.1rem 0 0;font-family:var(--display);font-size:.92rem}
+.sumario .extras a{color:var(--muted);text-decoration-color:var(--line)}
+.sumario .extras a:hover{color:var(--accent);text-decoration-color:currentColor}
+@media(min-width:860px){
+  .sumario ol{grid-template-columns:repeat(7,minmax(0,1fr));column-gap:1.1rem;padding-top:1.2rem;
+    background:linear-gradient(var(--line),var(--line)) left top/100% 1px no-repeat,repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px) left top/100% .4rem no-repeat}
+  .sumario li a{grid-template-columns:1fr;border-top:0;padding:.55rem 0 0;position:relative}
+  .sumario li a::before{content:"";position:absolute;left:0;top:-1.2rem;width:2px;height:1.2rem;background:var(--accent)}
+  .sumario .n{grid-row:auto;margin-bottom:.35rem}
+}
+.hero-fig{margin:0;min-width:0}
+.hero-fig figcaption{font-family:var(--display);font-size:.95rem;font-weight:600;color:var(--fg);margin-top:.4rem;min-height:2.6em}
+.hero-ctl{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1.2rem;margin-top:.6rem}
+.hero-ctl .field{margin:0}
+.hero-ctl .hint{grid-column:1/-1;margin:.1rem 0 0}
+.hero-art .alca{display:none;cursor:grab;touch-action:none}
+.hero-fig.vivo .alca{display:inline}
+.hero-fig.arrasta .alca{cursor:grabbing}
+.hero-art .alca .pino{fill:var(--card);stroke:var(--fg);stroke-width:2}
+.hero-art .alca:hover .pino,.hero-fig.arrasta .pino{stroke:var(--accent);stroke-width:3}
+.hero-art .rot.fora{fill:var(--fg)!important}
 .note{background:var(--tint);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));padding:1.1rem 1.3rem;margin:1.8rem 0;border-radius:var(--r)}
 .note.warn{background:var(--tint-loss);border-color:color-mix(in srgb,var(--loss) 35%,var(--line))}
 .note.warn .kicker{color:var(--loss-t)}
@@ -113,7 +164,7 @@ figure{margin:1.6rem 0}
 figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem;font-family:var(--display)}
 svg text{font-family:var(--display);fill:var(--fg)}
 svg .mut{fill:var(--muted)}
-svg .mono{font-family:var(--mono)}
+svg .mono{font-family:var(--num)}
 svg .ax{stroke:var(--muted);stroke-width:1}
 svg .grid{stroke:var(--line);stroke-width:1}
 
@@ -125,12 +176,12 @@ svg .grid{stroke:var(--line);stroke-width:1}
 .panel h3{font-size:1.05rem;margin-bottom:.8rem}
 .field{margin-bottom:1.05rem}
 .field label,.field .lbl{display:flex;justify-content:space-between;gap:.6rem;font-family:var(--display);font-size:.92rem;font-weight:600;margin-bottom:.25rem}
-.field .val{font-family:var(--mono);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
+.field .val{font-family:var(--num);font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
 .hint{font-family:var(--display);font-size:.85rem;color:var(--muted)}
 .field .hint{margin:.2rem 0 0}
 input[type=range]{width:100%;accent-color:var(--accent);margin:0}
-input[type=number],select{font:inherit;font-family:var(--mono);font-size:.95rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);color:var(--fg);width:100%}
-input[type=text]{font:inherit;font-family:var(--mono);font-size:.95rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);color:var(--fg);width:100%}
+input[type=number],select{font:inherit;font-family:var(--num);font-size:.95rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);color:var(--fg);width:100%}
+input[type=text]{font:inherit;font-family:var(--num);font-size:.95rem;padding:.4rem .5rem;border:1px solid var(--line);border-radius:var(--r-s);background:var(--bg);color:var(--fg);width:100%}
 input[type=text]:hover,input[type=number]:hover,select:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
 select{font-family:var(--display)}
 .presets{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
@@ -141,17 +192,17 @@ select{font-family:var(--display)}
 .chip:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .shares{display:grid;grid-template-columns:auto 1fr auto;gap:.35rem .6rem;align-items:center;font-family:var(--display);font-size:.88rem}
 .shares .q{font-weight:600}
-.shares .pct{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.2ch;text-align:right}
+.shares .pct{font-family:var(--num);font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.2ch;text-align:right}
 .tiles{display:grid;gap:.8rem;grid-template-columns:1fr;margin-bottom:1rem}
 @media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
 #gameRight .tiles{grid-template-columns:1fr 1fr}
 .tile{border-top:2px solid var(--line);padding:.6rem 0 0;min-width:0}
 .tile .t{font-family:var(--display);font-size:.88rem;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
-.tile .n{font-family:var(--mono);font-size:clamp(1.05rem,1.9vw + .4rem,1.5rem);font-weight:500;font-variant-numeric:tabular-nums;margin:.2rem 0;line-height:1.2}
+.tile .n{font-family:var(--num);font-size:clamp(1.05rem,1.9vw + .4rem,1.5rem);font-weight:500;font-variant-numeric:tabular-nums;margin:.2rem 0;line-height:1.2}
 #gameRight .tile{padding:.55rem 0 .2rem}
 #gameRight .tile .n{font-size:clamp(1rem,1.2vw + .3rem,1.3rem);overflow-wrap:normal}
 #gameRight .tile .s{font-size:.78rem}
-.tile .dy{font-family:var(--mono);font-size:.74rem;color:var(--muted);min-height:1em;margin:-.1rem 0 .2rem}
+.tile .dy{font-family:var(--num);font-size:.74rem;color:var(--muted);min-height:1em;margin:-.1rem 0 .2rem}
 .tile .dy.ok{color:var(--good)}.tile .dy.no{color:var(--bad)}
 .tile .s{font-family:var(--display);font-size:.85rem;color:var(--muted)}
 .badge{display:inline-block;font-family:var(--display);font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;margin-top:.3rem}
@@ -168,7 +219,7 @@ details{margin-top:.5rem}
 summary{font-family:var(--display);font-weight:600;cursor:pointer;color:var(--accent)}
 table{border-collapse:collapse;width:100%;font-family:var(--display);font-size:.9rem;margin-top:.6rem}
 th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-td.num,th.num{text-align:right;font-family:var(--mono)}
+td.num,th.num{text-align:right;font-family:var(--num)}
 .tablewrap{overflow-x:auto}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-family:var(--display);font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
 .legend span::before{content:"";display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.4em;vertical-align:-1px;background:var(--c)}
@@ -193,10 +244,10 @@ footer{font-family:var(--display);font-size:.88rem;color:var(--muted)}
 .qbtn{text-align:left;font:inherit;font-family:var(--display);background:var(--bg);border:2px solid var(--line);border-radius:var(--r);padding:.9rem 1rem;cursor:pointer;color:var(--fg);min-width:0}
 .qbtn:hover{border-color:var(--accent)}
 .qbtn:active{transform:translateY(1px)}
-.qbtn .big{font-family:var(--mono);font-size:1.6rem;font-weight:500;display:block;font-variant-numeric:tabular-nums}
+.qbtn .big{font-family:var(--num);font-size:1.6rem;font-weight:500;display:block;font-variant-numeric:tabular-nums}
 .qbtn .who{font-size:.85rem;color:var(--muted)}
-.qprog{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
-.qres .n{font-family:var(--mono);font-size:2.4rem;color:var(--accent);line-height:1}
+.qprog{font-family:var(--num);font-size:.8rem;color:var(--muted)}
+.qres .n{font-family:var(--num);font-size:2.4rem;color:var(--accent);line-height:1}
 .btn{font:inherit;font-family:var(--display);font-weight:600;background:var(--accent);color:var(--on-fill);border:1px solid var(--accent);border-radius:var(--r-s);padding:.65rem 1.05rem;cursor:pointer}
 .btn:hover{background:color-mix(in srgb,var(--accent) 86%,var(--fg));border-color:color-mix(in srgb,var(--accent) 86%,var(--fg))}
 .btn:active{transform:translateY(1px)}
@@ -208,7 +259,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:.45em}
 /* jogo */
 .yr{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
 .yr .y{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.01em;margin:0}
-.yr .of{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.yr .of{font-family:var(--num);font-size:.85rem;color:var(--muted)}
 .event{background:var(--loss-soft);padding:.8rem 1rem;border-radius:var(--r);margin:.6rem 0 .9rem;font-size:.95rem}
 .event.good{background:color-mix(in srgb,var(--good) 14%,transparent)}
 .event b{font-family:var(--display)}
@@ -250,9 +301,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:.45em}
 .final .n{font-family:var(--display);font-size:1.6rem;font-weight:800;margin:.2rem 0 .6rem}
 .final .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:.8rem 0}
 .final .grades>div{border-top:2px solid var(--line);padding:.5rem 0 0}
-.final .grades .g{font-family:var(--mono);font-size:1.8rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.final .grades .g{font-family:var(--num);font-size:1.8rem;font-variant-numeric:tabular-nums;line-height:1.1}
 .final .grades .l{font-family:var(--display);font-size:.88rem;font-weight:600;color:var(--muted)}
-.final textarea{width:100%;font:inherit;font-family:var(--mono);font-size:.82rem;border:1px solid var(--line);border-radius:var(--r-s);padding:.5rem;background:var(--bg);color:var(--fg);min-height:7em;resize:vertical}
+.final textarea{width:100%;font:inherit;font-family:var(--num);font-size:.82rem;border:1px solid var(--line);border-radius:var(--r-s);padding:.5rem;background:var(--bg);color:var(--fg);min-height:7em;resize:vertical}
 .mini{display:inline-flex;gap:1px;vertical-align:middle;margin-left:.3rem}
 .mini i{display:inline-block;width:5px;background:var(--accent);align-self:flex-end}
 /* barra de navegação: fixa no topo, aparece quando o cabeçalho da vista sai da tela; marca a seção atual e o progresso da leitura */
@@ -272,13 +323,15 @@ html{scroll-padding-top:4rem}
 .barra .secs a:hover{color:var(--accent)}
 .barra .secs a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:600}
 .barra .gname{font-weight:700;font-size:.9rem;white-space:nowrap}
-.barra .gstat{display:flex;gap:1rem;font-family:var(--mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.barra .gstat{display:flex;gap:1rem;font-family:var(--num);font-size:.8rem;color:var(--muted);white-space:nowrap}
 .barra .gstat b{font-weight:500;color:var(--fg)}
 .barra .gjumps{display:flex;gap:1.1rem}
 @media(min-width:940px){.barra .gjumps{display:none}}
 .barra .btn{font-size:.85rem;padding:.4rem .8rem;text-decoration:none;white-space:nowrap;flex:none}
-.barra .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px}
-.barra .prog i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.barra .prog{position:absolute;left:0;right:0;bottom:-1px;height:6px;pointer-events:none;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px) left bottom/100% 3px no-repeat}
+.barra .prog i{position:absolute;left:0;right:0;bottom:0;display:block;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.barra .prog b{position:absolute;bottom:0;width:2px;height:6px;margin-left:-1px;background:color-mix(in srgb,var(--accent) 60%,var(--line))}
+@media(min-width:1240px){.barra .prog{display:none}}
 @media(max-width:640px){
   .barra .brand .full{display:none}
   .barra .brand .short{display:inline-grid;place-items:center;width:2rem;height:2rem;border:1px solid var(--line);border-radius:var(--r-s);font-size:1.05rem;color:var(--accent)}
@@ -302,17 +355,17 @@ h1.titulo{font-size:clamp(2.4rem,8vw,4.6rem)}
 .prose ul,.prose ol{padding-left:1.2rem;margin:0 0 1rem}
 .prose li{margin-bottom:.35rem}
 .prose ol.steps,.prose ol.vant{padding-left:0}
-.conta{font-family:var(--mono);font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:.7rem .9rem;margin:0 0 1rem;overflow-wrap:anywhere}
+.conta{font-family:var(--num);font-size:.92rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:.7rem .9rem;margin:0 0 1rem;overflow-wrap:anywhere}
 .conta b{color:var(--accent);font-weight:500}
 .tag-ilu,.tag-real{display:inline-block;font-family:var(--display);font-size:.8rem;font-weight:600;border-radius:999px;padding:.1rem .55rem;vertical-align:middle;border:1px solid var(--line);color:var(--muted)}
 .tag-real{border-color:var(--accent);color:var(--accent)}
-.inter{margin-top:3rem}
+.inter{margin-top:3rem;clear:both}
 .inter>h3{font-size:1.45rem;font-weight:800;margin-bottom:.3rem}
 .inter>.eyebrow{margin-bottom:.3rem;color:var(--accent)}
 /* Desenhe uma vida */
 #dvChart svg{width:100%;height:auto;display:block;touch-action:pan-y;cursor:crosshair}
 .fino{display:grid;grid-template-columns:auto 1fr auto;gap:.3rem .6rem;align-items:center;font-family:var(--display);font-size:.88rem;margin-top:.6rem}
-.fino .pct{font-family:var(--mono);color:var(--muted);min-width:4ch;text-align:right}
+.fino .pct{font-family:var(--num);color:var(--muted);min-width:4ch;text-align:right}
 .check{display:flex;gap:.5rem;align-items:center;font-family:var(--display);font-size:.92rem;font-weight:600;cursor:pointer}
 .check input{width:1.1rem;height:1.1rem;accent-color:var(--accent);margin:0}
 /* EQ-5D */
@@ -335,6 +388,12 @@ h1.titulo{font-size:clamp(2.4rem,8vw,4.6rem)}
 .lim{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.3rem;margin:0 0 1.2rem}
 .lim>h3{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:baseline;margin-bottom:.9rem;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
 .lim .num{font-weight:800;font-size:2rem;line-height:1;letter-spacing:-.02em;color:var(--loss)}
+@media(min-width:980px){
+  .lim{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4rem;align-items:start;padding:1.5rem 1.8rem 1.4rem}
+  .lim>h3{grid-column:1/-1}
+  .lim-b>.lb.def{background:var(--tint);border-radius:var(--r);padding:1rem 1.2rem .6rem}
+  .lim-b>.lb:last-child{padding:0 1.2rem}
+}
 .lb{margin:0 0 .8rem}
 .lb h4{font-size:.95rem;color:var(--muted);font-weight:700;margin-bottom:.15rem}
 .lb.def h4{color:var(--accent)}
@@ -354,7 +413,7 @@ ul.refs li{margin-bottom:.6rem;padding-left:1.2rem;text-indent:-1.2rem;overflow-
 .caso .oq{font-size:.95rem;margin:0 0 .5rem;color:var(--fg)}
 .caso .stats{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;margin:0 0 .5rem;font-family:var(--display)}
 .caso .st{display:flex;flex-direction:column}
-.caso .st b{font-family:var(--mono);font-weight:500;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.caso .st b{font-family:var(--num);font-weight:500;font-size:1.05rem;font-variant-numeric:tabular-nums}
 .caso .st small{font-size:.78rem;color:var(--muted)}
 .caso .tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .5rem;align-items:center}
 .caso .tags .badge{margin:0}
@@ -374,7 +433,7 @@ ul.refs li{margin-bottom:.6rem;padding-left:1.2rem;text-indent:-1.2rem;overflow-
 .voto label:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .fecha{border-top:1px solid var(--line);padding-top:.8rem}
 .sobra{font-family:var(--display);font-size:.95rem;margin:0 0 .3rem}
-.sobra b{font-family:var(--mono);font-weight:500}
+.sobra b{font-family:var(--num);font-weight:500}
 .sobra b.no,.hint.no{color:var(--bad)}
 #gAviso{min-height:1.3em;margin:0 0 .5rem}
 .vistos{display:grid;gap:.6rem;margin:.8rem 0}
@@ -386,7 +445,7 @@ ul.refs li{margin-bottom:.6rem;padding-left:1.2rem;text-indent:-1.2rem;overflow-
 .nao{background:color-mix(in srgb,var(--muted) 20%,transparent);color:var(--fg)}
 .react .jury p{margin:0}
 .mot{margin:.3rem 0 0;padding-left:1.1rem;font-size:.88rem}
-.mot .mono{font-family:var(--mono);color:var(--muted)}
+.mot .mono{font-family:var(--num);color:var(--muted)}
 .meter{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:.3rem 0}
 .meter i{display:block;height:100%;background:var(--good);transform-origin:0 50%;transform:scaleX(.6)}
 @media (prefers-reduced-motion:no-preference){.meter i{transition:transform .5s var(--ease)}}
@@ -397,6 +456,75 @@ ul.refs li{margin-bottom:.6rem;padding-left:1.2rem;text-indent:-1.2rem;overflow-
 table.tut{font-size:.88rem}table.tut th,table.tut td{padding:.35rem .3rem}
 @media(max-width:420px){.final .grades{grid-template-columns:1fr}.rcgrid{grid-template-columns:1fr}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* notas de margem: a referência completa ao lado da citação, nas telas largas */
+.lado{display:none}
+@media(min-width:1180px){
+  .lado{display:block;float:right;clear:right;width:15rem;margin:.35rem -17.5rem .8rem 0;font-family:var(--display);font-size:.8rem;line-height:1.4;color:var(--muted);font-style:normal;font-weight:400;text-indent:0;padding-left:.7rem;border-left:1px solid var(--line)}
+  .lado.on{color:var(--fg);border-color:var(--accent)}
+}
+
+/* termos do glossário: definição ao toque */
+.termo{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-align:inherit;text-decoration:underline dotted color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:.22em;border-radius:2px}
+.termo:hover,.termo[aria-expanded=true]{color:var(--accent);text-decoration-style:solid}
+.termo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#glossPop{position:fixed;inset:auto;margin:0;width:max-content;max-width:min(22rem,calc(100vw - 32px));padding:.9rem 1.05rem .8rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 14px 34px -14px color-mix(in srgb,var(--fg) 40%,transparent),0 2px 6px color-mix(in srgb,var(--fg) 8%,transparent);font-family:var(--display);font-size:.92rem;line-height:1.45}
+#glossPop p{margin:0 0 .45rem}
+#glossPop .gp-t{font-weight:700;font-size:1rem}
+#glossPop .gp-l{margin:0;font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){#glossPop:popover-open{animation:surge .18s ease-out}}
+
+/* régua de leitura: acompanha a rolagem na margem esquerda (telas largas); as marcas são as sete partes */
+.rl{display:none;position:fixed;z-index:15;top:5.2rem;bottom:2.6rem;left:max(12px,calc((100vw - 1080px)/2 - 62px));width:2.7rem;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+@media(min-width:1240px){.rl{display:block}}
+.rl-trilho{position:absolute;inset:0;
+  background:linear-gradient(var(--line),var(--line)) right top/1px 100% no-repeat,
+    repeating-linear-gradient(180deg,var(--line) 0 1px,transparent 1px 8px) right top/.4rem 100% no-repeat,
+    repeating-linear-gradient(180deg,color-mix(in srgb,var(--accent) 40%,var(--line)) 0 1px,transparent 1px 40px) right top/.75rem 100% no-repeat}
+.rl-feito{position:absolute;right:-1px;top:0;width:3px;height:100%;border-radius:2px;background:var(--accent);transform-origin:50% 0;transform:scaleY(0)}
+.rl-int{position:absolute;right:-4px;width:7px;height:7px;margin-top:-3.5px;background:var(--loss);transform:rotate(45deg);border-radius:1px}
+.rl-marca{position:absolute;right:0;width:100%;height:1.2rem;margin-top:-.6rem;display:flex;align-items:center;justify-content:flex-end}
+.rl-marca::after{content:"";width:.95rem;height:2px;background:var(--muted)}
+.rl-n{font-family:var(--display);font-weight:800;font-size:.8rem;line-height:1;color:var(--muted);margin-right:.45rem;font-variant-numeric:lining-nums}
+.rl-marca.on .rl-n{color:var(--accent);font-size:1.05rem}
+.rl-marca.on::after{background:var(--accent);width:1.2rem}
+.rl-nome{position:absolute;left:calc(100% + 1rem);top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--display);font-size:.86rem;font-weight:600;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:.25rem .6rem;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--fg) 35%,transparent);opacity:0;visibility:hidden;pointer-events:none}
+.rl-nome b{color:var(--accent);margin-right:.35em}
+.rl-marca:hover .rl-nome{opacity:1;visibility:visible}
+.rl-cursor{position:absolute;right:0;top:0;width:100%;height:0;pointer-events:none}
+.rl-cursor::before{content:"";position:absolute;right:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--accent);box-sizing:border-box}
+.rl-cursor::after{content:"";position:absolute;right:6px;top:-1px;width:.55rem;height:2px;background:var(--accent)}
+.rl:hover .rl-trilho{background-color:color-mix(in srgb,var(--accent) 6%,transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .rl-nome{transition:opacity .25s,visibility 0s linear .25s}
+  .rl-marca:hover .rl-nome{transition:opacity .2s}
+  .rl-n,.rl-marca::after{transition:color .2s,font-size .2s var(--ease),width .2s var(--ease)}
+}
+
+/* aberturas de seção: a régua se desenha quando entra na tela (só com movimento permitido) */
+.rv .abre::after{clip-path:inset(0 100% 0 0)}
+.rv .abre.visto::after{clip-path:inset(0 0 0 0);transition:clip-path 1.2s var(--ease)}
+
+/* impressão: só o texto, links por extenso, cada parte numa página */
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--bg-2:#fff;--card:#fff;--fg:#000;--muted:#333;--line:#aaa;--accent:#0b4f4f;--accent-soft:#eef5f4;--loss:#7a3a0e;--loss-soft:#fbf1e8;--tint:#f3f8f7;--tint-loss:#fbf3ec;color-scheme:light}
+  body{font-size:11pt;line-height:1.5}
+  .barra,.rl,.skip,.inter,#jogo,#plenario,.hero-ctl,.btn,.lado,#glossPop,.sumario .extras,.foot-nav,noscript{display:none!important}
+  .band{padding:0 0 1rem;background:none!important}
+  #guia>section.band{break-before:page}
+  @page{margin:18mm 16mm}
+  .wrap.prose>*,.prose{max-width:none}
+  .hero .wrap{display:block}
+  .hero-fig{max-width:10cm;margin:1rem 0}
+  .hero-art .alca{display:none!important}
+  .lim{display:block;padding:.8rem 1rem}
+  .lim,.vant>li,.note,.steps li,figure,.altl>div,.conta{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  a{color:#000}
+  .prose a[href^="http"]::after,.lim a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;overflow-wrap:anywhere}
+  .termo{text-decoration:none}
+  .hero-art .area,.hero-art .rot{animation:none}
+}
 </style>
 </head>
 <body>
@@ -425,6 +553,7 @@ table.tut{font-size:.88rem}table.tut th,table.tut td{padding:.35rem .3rem}
   </div>
   <div class="prog" data-view="guia" aria-hidden="true"><i id="barProg"></i></div>
 </nav>
+<div class="rl" id="regua" aria-hidden="true" title="Régua de leitura: clique numa parte ou arraste para rolar" hidden></div>
 <main id="conteudo">
 <div id="guia">
 <header class="band hero" id="topo">
@@ -435,34 +564,39 @@ table.tut{font-size:.88rem}table.tut th,table.tut td{padding:.35rem .3rem}
       <p class="sub1">O que é o QALY, como se calcula, como ajuda o SUS a decidir o que paga, e quais são suas vantagens e limitações.</p>
       <p class="lead" style="margin-top:1.2rem">Uma vacina, uma prótese de quadril, um remédio de câncer. O dinheiro não dá para tudo, e alguém precisa escolher. Para comparar coisas tão diferentes, os sistemas de saúde usam uma régua chamada QALY. Esta página explica como ela funciona, por que é usada e por que é criticada. Você mexe nos números e tira as suas conclusões.</p>
       <p style="margin:1.4rem 0 0"><a class="btn" href="#jogo">Jogar: Plenário</a></p>
-      <nav class="toc" aria-label="Seções">
-        <a href="#problema">O problema</a>
-        <a href="#qaly">O que é o QALY</a>
-        <a href="#peso">De onde vem o peso</a>
-        <a href="#decisao">Como vira decisão</a>
-        <a href="#vantagens">Vantagens</a>
-        <a href="#limitacoes">Limitações</a>
-        <a href="#alternativas">Alternativas</a>
-        <a href="#plenario">O jogo</a>
-        <a href="#glossario">Glossário</a>
-        <a href="#refs">Referências</a>
-        <a href="#sobre">Sobre</a>
-      </nav>
     </div>
-    <figure style="margin:0">
-      <svg class="hero-art" viewBox="0 0 360 250" role="img" aria-label="Dois retângulos de mesma área: um ano de vida com saúde plena e dois anos com metade da qualidade valem, os dois, um QALY">
-        <text x="0" y="16" font-size="13" font-weight="600">Tempo × qualidade</text>
-        <line x1="40" y1="30" x2="40" y2="200" class="ax"/><line x1="40" y1="200" x2="350" y2="200" class="ax"/>
-        <line x1="40" y1="40" x2="350" y2="40" class="grid"/><line x1="40" y1="120" x2="350" y2="120" class="grid"/>
-        <text x="34" y="44" font-size="11" class="mut mono" text-anchor="end">1</text><text x="34" y="124" font-size="11" class="mut mono" text-anchor="end">0,5</text><text x="34" y="204" font-size="11" class="mut mono" text-anchor="end">0</text>
-        <rect class="molde" x="52.5" y="40.5" width="79" height="159"/><rect class="molde" x="170.5" y="120.5" width="159" height="79"/>
-        <rect class="area" x="52" y="40" width="80" height="160" fill="var(--accent)"/>
-        <rect class="area" x="170" y="120" width="160" height="80" fill="var(--q3)"/>
-        <text x="92" y="218" font-size="11" class="mut" text-anchor="middle">1 ano</text><text x="250" y="218" font-size="11" class="mut" text-anchor="middle">2 anos</text>
-        <text class="rot" x="92" y="125" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--on-fill)">1 QALY</text><text class="rot" x="250" y="165" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--bg)">1 QALY</text>
-        <text x="0" y="242" font-size="12" font-weight="600">Áreas iguais, mesma quantidade de saúde.</text>
+    <figure class="hero-fig" id="heroFig">
+      <svg class="hero-art" id="heroSvg" viewBox="0 0 400 222" role="img" aria-label="Dois retângulos de mesma área: um ano com saúde plena e dois anos com metade da qualidade valem, os dois, 1 QALY">
+        <text x="0" y="14" font-size="13" font-weight="600">Tempo × qualidade</text>
+        <line x1="40" y1="26" x2="40" y2="196" class="ax"/><line x1="40" y1="196" x2="396" y2="196" class="ax"/>
+        <line x1="40" y1="36" x2="396" y2="36" class="grid"/><line x1="40" y1="116" x2="396" y2="116" class="grid"/>
+        <text x="34" y="40" font-size="11" class="mut" text-anchor="end">1</text><text x="34" y="120" font-size="11" class="mut" text-anchor="end">0,5</text><text x="34" y="200" font-size="11" class="mut" text-anchor="end">0</text>
+        <rect class="molde" x="50.5" y="36.5" width="69" height="159"/><rect class="molde" id="hM" x="140.5" y="116.5" width="139" height="79"/>
+        <rect class="area" x="50" y="36" width="70" height="160" fill="var(--accent)"/>
+        <rect class="area" id="hB" x="140" y="116" width="140" height="80" fill="var(--q3)"/>
+        <text x="85" y="213" font-size="11" class="mut" text-anchor="middle">1 ano</text><text id="hBx" x="210" y="213" font-size="11" class="mut" text-anchor="middle">2 anos</text>
+        <text class="rot" x="85" y="121" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--on-fill)">1 QALY</text><text class="rot" id="hBl" x="210" y="161" font-size="13" font-weight="700" text-anchor="middle" style="fill:var(--bg)">1 QALY</text>
+        <g class="alca" id="hH" transform="translate(280,116)" aria-hidden="true"><circle r="18" fill="transparent"/><circle class="pino" r="6.5"/></g>
       </svg>
+      <figcaption id="heroFrase" aria-live="polite">2 anos × 0,5 = 1 QALY: a mesma área do ano com saúde plena, a mesma quantidade de saúde.</figcaption>
+      <div class="hero-ctl" id="heroCtl" hidden>
+        <div class="field"><label for="hAnos">Tempo <span class="val" id="hAnosV">2 anos</span></label><input type="range" id="hAnos" min="0.5" max="3.5" step="0.5" value="2"></div>
+        <div class="field"><label for="hQual">Qualidade <span class="val" id="hQualV">0,5</span></label><input type="range" id="hQual" min="0.05" max="1" step="0.05" value="0.5"></div>
+        <p class="hint">Arraste o canto do retângulo claro ou use os controles. O QALY é a área.</p>
+      </div>
     </figure>
+    <nav class="sumario" aria-label="Sumário">
+      <ol>
+        <li><a href="#problema"><span class="n">1</span><span class="tt">O problema</span><span class="ds">O dinheiro acaba antes dos pedidos.</span></a></li>
+        <li><a href="#qaly"><span class="n">2</span><span class="tt">O que é o QALY</span><span class="ds">Tempo de vida vezes a qualidade desse tempo.</span></a></li>
+        <li><a href="#peso"><span class="n">3</span><span class="tt">De onde vem o peso</span><span class="ds">Do questionário à tarifa brasileira.</span></a></li>
+        <li><a href="#decisao"><span class="n">4</span><span class="tt">Como vira decisão</span><span class="ds">Custo por QALY, limiar e desconto.</span></a></li>
+        <li><a href="#vantagens"><span class="n">5</span><span class="tt">Vantagens</span><span class="ds">Cinco razões para usar a régua.</span></a></li>
+        <li><a href="#limitacoes"><span class="n">6</span><span class="tt">Limitações</span><span class="ds">Sete críticas, e o que responde quem defende.</span></a></li>
+        <li><a href="#alternativas"><span class="n">7</span><span class="tt">Alternativas</span><span class="ds">Outras réguas e outros jeitos de decidir.</span></a></li>
+      </ol>
+      <p class="extras"><a href="#plenario">O jogo</a><a href="#glossario">Glossário</a><a href="#refs">Referências</a><a href="#sobre">Sobre</a></p>
+    </nav>
   </div>
 </header>
 
@@ -780,58 +914,86 @@ table.tut{font-size:.88rem}table.tut th,table.tut td{padding:.35rem .3rem}
 
     <article class="lim" id="lim-1">
       <h3><span class="num">1.</span> Idade: quem tem menos anos pela frente soma menos</h3>
-      <div class="lb"><h4>O problema</h4><p>O QALY conta anos. O mesmo tratamento rende mais QALYs em quem tem mais tempo de vida pela frente, e os mais velhos tendem a ficar atrás. Para os críticos, isso é discriminação pela idade: os anos que restam a uma pessoa de 85 valem, para ela, tanto quanto os de qualquer outra. Um dos críticos mais conhecidos chamou o QALY de "fatalmente falho" como método para definir prioridades (<a href="#r-harris">Harris, 1987</a>).</p></div>
-      <div class="lb"><h4>Um exemplo</h4><p>Uma cirurgia do coração que funciona igualmente bem aos 50 e aos 85 anos. Aos 50, ela pode render vinte anos de vida. Aos 85, cinco. O custo é o mesmo; o custo por QALY aos 85 é quatro vezes maior.</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>A conta não pergunta a idade de ninguém: mede o ganho, e trata do mesmo jeito qualquer pessoa com o mesmo ganho. E há quem defenda o resultado como justo. É o argumento da "vida inteira" (em inglês, <em>fair innings</em>): todos deveriam ter a chance de chegar a uma vida completa, e por isso faz sentido dar prioridade a quem ainda não chegou lá (<a href="#r-williams">Williams, 1997</a>).</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>Na regra da Conitec, doenças de crianças que reduzem muito o tempo de vida com qualidade estão entre as situações que admitem limiar maior. Nos Estados Unidos, a lei de 2022 que rege a negociação de preços de remédios do programa público para idosos proíbe usar evidências de um modo que trate prolongar a vida de uma pessoa idosa como de menor valor que a de uma mais jovem (<a href="#r-usc22">42 U.S.C. § 1320f-3</a>).</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>O QALY conta anos. O mesmo tratamento rende mais QALYs em quem tem mais tempo de vida pela frente, e os mais velhos tendem a ficar atrás. Para os críticos, isso é discriminação pela idade: os anos que restam a uma pessoa de 85 valem, para ela, tanto quanto os de qualquer outra. Um dos críticos mais conhecidos chamou o QALY de "fatalmente falho" como método para definir prioridades (<a href="#r-harris">Harris, 1987</a>).</p></div>
+        <div class="lb"><h4>Um exemplo</h4><p>Uma cirurgia do coração que funciona igualmente bem aos 50 e aos 85 anos. Aos 50, ela pode render vinte anos de vida. Aos 85, cinco. O custo é o mesmo; o custo por QALY aos 85 é quatro vezes maior.</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>A conta não pergunta a idade de ninguém: mede o ganho, e trata do mesmo jeito qualquer pessoa com o mesmo ganho. E há quem defenda o resultado como justo. É o argumento da "vida inteira" (em inglês, <em>fair innings</em>): todos deveriam ter a chance de chegar a uma vida completa, e por isso faz sentido dar prioridade a quem ainda não chegou lá (<a href="#r-williams">Williams, 1997</a>).</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>Na regra da Conitec, doenças de crianças que reduzem muito o tempo de vida com qualidade estão entre as situações que admitem limiar maior. Nos Estados Unidos, a lei de 2022 que rege a negociação de preços de remédios do programa público para idosos proíbe usar evidências de um modo que trate prolongar a vida de uma pessoa idosa como de menor valor que a de uma mais jovem (<a href="#r-usc22">42 U.S.C. § 1320f-3</a>).</p></div>
+      </div>
     </article>
 
     <article class="lim" id="lim-2">
       <h3><span class="num">2.</span> Deficiência e doenças crônicas: os mesmos anos, menos QALYs</h3>
-      <div class="lb"><h4>O problema</h4><p>Se a tabela dá peso menor que 1 a um estado de saúde, prolongar a vida de quem vive nesse estado rende menos QALYs do que prolongar, pelo mesmo tempo, a vida de quem não vive. Isso vale para qualquer doença crônica ou deficiência que o tratamento não cura. Movimentos de pessoas com deficiência fazem a crítica em primeira pessoa: rejeitam que uma tabela, feita em grande parte por quem só imaginou a vida delas, diga que seus anos contam menos.</p></div>
-      <div class="lb"><h4>Um exemplo</h4><p><span class="tag-ilu">números ilustrativos</span> Um remédio acrescenta 2 anos de vida. Para pessoas cujo estado de saúde tem peso 0,85, são 1,7 QALY. Para pessoas com uma deficiência cujo estado tem peso 0,5, é 1 QALY. Mesmo remédio, mesmo efeito, e ele rende bem menos na conta do segundo grupo. Os críticos chamam isso de dupla penalização: a pessoa já vive com a condição e ainda fica atrás na prioridade.</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>O peso é de um estado de saúde, não de uma pessoa: ninguém "vale" 0,5. A regra é a mesma para todos: o dinheiro vai para onde produz mais saúde, e é o ganho que se mede, não quem recebe. A mesma tabela faz com que tratamentos que <em>melhoram</em> a vida de quem tem deficiência rendam muitos QALYs. Um levantamento de análises de remédios de câncer encontrou poucos casos em que os pacientes eram separados por idade ou deficiência (<a href="#r-raymakers">Raymakers e colaboradores, 2025</a>).</p><p>Um artigo de autores favoráveis à medida examinou a objeção da dupla penalização, reconheceu o que ela tem de certo e sustentou que o defensor do QALY tem resposta adequada para ela (<a href="#r-singer">Singer e colaboradores, 1995</a>). O artigo usa um argumento de imparcialidade: que regra cada um escolheria sem saber se terá ou não uma deficiência. Os críticos não aceitam essa resposta. A réplica saiu no mesmo número da revista e sustenta que o QALY continua sujeito à acusação de dupla penalização (<a href="#r-harris95">Harris, 1995</a>).</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>Uma proposta simples: para essas pessoas, um ano de vida ganho deve contar como um, e não menos (<a href="#r-nord">Nord e colaboradores, 1999</a>). Nos Estados Unidos, a lei não proíbe o QALY, como às vezes se diz. Uma lei de 2010 proíbe o programa público de saúde para idosos de usar o custo por QALY <em>como limiar</em> para decidir o que cobre (<a href="#r-usc10">42 U.S.C. § 1320e-1</a>). Um instituto americano de avaliação, o Institute for Clinical and Economic Review, criou uma medida complementar, o <strong>evLY</strong> (ano de vida de igual valor), que dá o mesmo valor a cada ano de vida que o tratamento acrescenta, seja qual for a idade, a deficiência ou a gravidade da doença (<a href="#r-icer">Institute for Clinical and Economic Review</a>). O custo: o evLY não conta a melhora de qualidade nos anos acrescentados. No Brasil, a Conitec aceita o custo por ano de vida ganho quando o QALY não é adequado.</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>Se a tabela dá peso menor que 1 a um estado de saúde, prolongar a vida de quem vive nesse estado rende menos QALYs do que prolongar, pelo mesmo tempo, a vida de quem não vive. Isso vale para qualquer doença crônica ou deficiência que o tratamento não cura. Movimentos de pessoas com deficiência fazem a crítica em primeira pessoa: rejeitam que uma tabela, feita em grande parte por quem só imaginou a vida delas, diga que seus anos contam menos.</p></div>
+        <div class="lb"><h4>Um exemplo</h4><p><span class="tag-ilu">números ilustrativos</span> Um remédio acrescenta 2 anos de vida. Para pessoas cujo estado de saúde tem peso 0,85, são 1,7 QALY. Para pessoas com uma deficiência cujo estado tem peso 0,5, é 1 QALY. Mesmo remédio, mesmo efeito, e ele rende bem menos na conta do segundo grupo. Os críticos chamam isso de dupla penalização: a pessoa já vive com a condição e ainda fica atrás na prioridade.</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>O peso é de um estado de saúde, não de uma pessoa: ninguém "vale" 0,5. A regra é a mesma para todos: o dinheiro vai para onde produz mais saúde, e é o ganho que se mede, não quem recebe. A mesma tabela faz com que tratamentos que <em>melhoram</em> a vida de quem tem deficiência rendam muitos QALYs. Um levantamento de análises de remédios de câncer encontrou poucos casos em que os pacientes eram separados por idade ou deficiência (<a href="#r-raymakers">Raymakers e colaboradores, 2025</a>).</p><p>Um artigo de autores favoráveis à medida examinou a objeção da dupla penalização, reconheceu o que ela tem de certo e sustentou que o defensor do QALY tem resposta adequada para ela (<a href="#r-singer">Singer e colaboradores, 1995</a>). O artigo usa um argumento de imparcialidade: que regra cada um escolheria sem saber se terá ou não uma deficiência. Os críticos não aceitam essa resposta. A réplica saiu no mesmo número da revista e sustenta que o QALY continua sujeito à acusação de dupla penalização (<a href="#r-harris95">Harris, 1995</a>).</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>Uma proposta simples: para essas pessoas, um ano de vida ganho deve contar como um, e não menos (<a href="#r-nord">Nord e colaboradores, 1999</a>). Nos Estados Unidos, a lei não proíbe o QALY, como às vezes se diz. Uma lei de 2010 proíbe o programa público de saúde para idosos de usar o custo por QALY <em>como limiar</em> para decidir o que cobre (<a href="#r-usc10">42 U.S.C. § 1320e-1</a>). Um instituto americano de avaliação, o Institute for Clinical and Economic Review, criou uma medida complementar, o <strong>evLY</strong> (ano de vida de igual valor), que dá o mesmo valor a cada ano de vida que o tratamento acrescenta, seja qual for a idade, a deficiência ou a gravidade da doença (<a href="#r-icer">Institute for Clinical and Economic Review</a>). O custo: o evLY não conta a melhora de qualidade nos anos acrescentados. No Brasil, a Conitec aceita o custo por ano de vida ganho quando o QALY não é adequado.</p></div>
+      </div>
     </article>
 
     <article class="lim" id="lim-3">
       <h3><span class="num">3.</span> O que não cabe em cinco perguntas</h3>
-      <div class="lb"><h4>O problema</h4><p>O questionário que a diretriz brasileira indica, o EQ-5D, tem cinco perguntas. O que não está nelas quase não aparece na conta. E a conta padrão olha só para o paciente, não para quem cuida dele.</p></div>
-      <div class="lb"><h4>Alguns exemplos</h4><p>Não há pergunta sobre ouvir nem sobre enxergar. Em crianças, os métodos para obter os pesos ainda variam muito (<a href="#r-rowen">Rowen e colaboradores, 2020</a>). Nos cuidados paliativos, que aliviam o sofrimento no fim da vida sem prolongá-la, o QALY "parece não funcionar bem" (<a href="#r-normand">Normand, 2009</a>). E a filha que larga o emprego para cuidar da mãe com demência não entra na conta: num levantamento de avaliações feitas na Inglaterra, só 3% incluíram a qualidade de vida de quem cuida (<a href="#r-pennington">Pennington, 2020</a>).</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>Um questionário curto e igual para todas as doenças é o preço da moeda comum: se cada doença usar o seu, os resultados deixam de ser comparáveis. E o questionário funciona melhor do que se costuma dizer. Na saúde mental, por exemplo, ele se sai razoavelmente bem em ansiedade e depressão, e pior em quadros como a esquizofrenia (<a href="#r-mulhern">Mulhern e colaboradores, 2014</a>).</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>Pesquisadores testam perguntas extras para audição, visão e cansaço (<a href="#r-longworth">Longworth e colaboradores, 2014</a>) e um questionário novo, mais amplo, que inclui quem cuida (<a href="#r-eqhwb">Brazier e colaboradores, 2022</a>). O relatório da Conitec diz que outros resultados, de preferência os que os pacientes relatam como importantes, devem ser descritos na análise; e a comissão ouve relatos de pacientes e cuidadores nas reuniões.</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>O questionário que a diretriz brasileira indica, o EQ-5D, tem cinco perguntas. O que não está nelas quase não aparece na conta. E a conta padrão olha só para o paciente, não para quem cuida dele.</p></div>
+        <div class="lb"><h4>Alguns exemplos</h4><p>Não há pergunta sobre ouvir nem sobre enxergar. Em crianças, os métodos para obter os pesos ainda variam muito (<a href="#r-rowen">Rowen e colaboradores, 2020</a>). Nos cuidados paliativos, que aliviam o sofrimento no fim da vida sem prolongá-la, o QALY "parece não funcionar bem" (<a href="#r-normand">Normand, 2009</a>). E a filha que larga o emprego para cuidar da mãe com demência não entra na conta: num levantamento de avaliações feitas na Inglaterra, só 3% incluíram a qualidade de vida de quem cuida (<a href="#r-pennington">Pennington, 2020</a>).</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>Um questionário curto e igual para todas as doenças é o preço da moeda comum: se cada doença usar o seu, os resultados deixam de ser comparáveis. E o questionário funciona melhor do que se costuma dizer. Na saúde mental, por exemplo, ele se sai razoavelmente bem em ansiedade e depressão, e pior em quadros como a esquizofrenia (<a href="#r-mulhern">Mulhern e colaboradores, 2014</a>).</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>Pesquisadores testam perguntas extras para audição, visão e cansaço (<a href="#r-longworth">Longworth e colaboradores, 2014</a>) e um questionário novo, mais amplo, que inclui quem cuida (<a href="#r-eqhwb">Brazier e colaboradores, 2022</a>). O relatório da Conitec diz que outros resultados, de preferência os que os pacientes relatam como importantes, devem ser descritos na análise; e a comissão ouve relatos de pacientes e cuidadores nas reuniões.</p></div>
+      </div>
     </article>
 
     <article class="lim" id="lim-4">
       <h3><span class="num">4.</span> De quem são as preferências</h3>
-      <div class="lb"><h4>O problema</h4><p>Os pesos vêm de pessoas que, na maioria, só imaginaram os estados de saúde. Quem vive neles costuma dar notas diferentes.</p></div>
-      <div class="lb"><h4>Um exemplo</h4><p>Pergunte a pessoas saudáveis quanto vale a vida em cadeira de rodas e a pessoas que usam cadeira de rodas há anos. O segundo grupo tende a dar peso maior. As pessoas se adaptam, mudam de planos e de prioridades, e quem está de fora não prevê isso (<a href="#r-ubel">Ubel e colaboradores, 2003</a>). Uma análise de vários estudos confirmou que pacientes dão pesos mais altos que o público (<a href="#r-peeters">Peeters e Stiggelbout, 2010</a>).</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>O dinheiro é público, então as preferências de toda a sociedade devem contar. E usar os pesos de quem se adaptou tem um efeito estranho: se a vida com a doença recebe peso alto, tratá-la ou preveni-la passa a "render" menos QALYs. A adaptação também pode esconder perdas reais. A pergunta de fundo é se a adaptação deve contar, e não há resposta só técnica para ela. Há quem proponha não ficar só com os pacientes nem só com o público (<a href="#r-menzel">Menzel e colaboradores, 2002</a>).</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>A tarifa brasileira, indicada pela diretriz do Ministério da Saúde, vem da população geral. Alguns pesquisadores defendem usar a experiência de quem vive o estado (<a href="#r-brazier18">Brazier e colaboradores, 2018</a>). Um caminho do meio é informar melhor quem responde às pesquisas, com relatos de pacientes.</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>Os pesos vêm de pessoas que, na maioria, só imaginaram os estados de saúde. Quem vive neles costuma dar notas diferentes.</p></div>
+        <div class="lb"><h4>Um exemplo</h4><p>Pergunte a pessoas saudáveis quanto vale a vida em cadeira de rodas e a pessoas que usam cadeira de rodas há anos. O segundo grupo tende a dar peso maior. As pessoas se adaptam, mudam de planos e de prioridades, e quem está de fora não prevê isso (<a href="#r-ubel">Ubel e colaboradores, 2003</a>). Uma análise de vários estudos confirmou que pacientes dão pesos mais altos que o público (<a href="#r-peeters">Peeters e Stiggelbout, 2010</a>).</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>O dinheiro é público, então as preferências de toda a sociedade devem contar. E usar os pesos de quem se adaptou tem um efeito estranho: se a vida com a doença recebe peso alto, tratá-la ou preveni-la passa a "render" menos QALYs. A adaptação também pode esconder perdas reais. A pergunta de fundo é se a adaptação deve contar, e não há resposta só técnica para ela. Há quem proponha não ficar só com os pacientes nem só com o público (<a href="#r-menzel">Menzel e colaboradores, 2002</a>).</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>A tarifa brasileira, indicada pela diretriz do Ministério da Saúde, vem da população geral. Alguns pesquisadores defendem usar a experiência de quem vive o estado (<a href="#r-brazier18">Brazier e colaboradores, 2018</a>). Um caminho do meio é informar melhor quem responde às pesquisas, com relatos de pacientes.</p></div>
+      </div>
     </article>
 
     <article class="lim" id="lim-5">
       <h3><span class="num">5.</span> Resgate, gravidade, fim de vida e doenças raras</h3>
-      <div class="lb"><h4>O problema</h4><p>Para a conta, um QALY vale o mesmo venha de onde vier. Há dois argumentos contra isso. O primeiro é de justiça: quem está em situação mais grave tem um direito mais forte à ajuda, mesmo que ajudá-lo renda menos saúde no total. O segundo é o dever de socorrer: diante de uma pessoa em perigo de morte, não se faz conta. Esse dever ganhou um nome, <strong>regra do resgate</strong> (<a href="#r-jonsen">Jonsen, 1986</a>).</p></div>
-      <div class="lb"><h4>Um exemplo</h4><p>Um bebê com uma doença rara que paralisa os músculos e um tratamento de milhões de reais. Caso real: em 2022, a Conitec avaliou uma terapia gênica para atrofia muscular espinhal com custo por QALY acima de R$ 880 mil, na comparação com um dos tratamentos que já existiam, e observou que não havia limiar definido para doenças ultrarraras (<a href="#r-rel793">Conitec, Relatório 793</a>). Pela regra geral, seria um "não". Para muita gente, um "não" a esse bebê é inaceitável.</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>O mesmo dinheiro, gasto de outro modo, evitaria mais sofrimento em pessoas que ninguém conhece. Ser conhecido não deveria ser motivo para passar na frente: quem perde com o "sim" também é gente, só não aparece (<a href="#r-mckie">McKie e Richardson, 2003</a>). Sobre o que a sociedade quer, as pesquisas são menos óbvias do que parece. Num levantamento com mais de 4 mil britânicos, houve apoio a dar prioridade a doenças graves, mas não a pagar mais por tratamentos de fim de vida nem por doenças raras só por serem raras (<a href="#r-linley">Linley e Hughes, 2013</a>).</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>Vários países ajustam a régua em vez de abandoná-la. O NICE, da Inglaterra, multiplica os QALYs por 1,2 ou por 1,7 quando a doença é mais grave (<a href="#r-nice">NICE, 2026</a>). A Conitec admite até 3 vezes o valor de referência em quatro situações (Parte 4) e deixou as ultrarraras para uma regra própria. Um detalhe que surpreende: mesmo com peso 1,7, um tratamento que custa seis vezes a referência continua acima dela.</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>Para a conta, um QALY vale o mesmo venha de onde vier. Há dois argumentos contra isso. O primeiro é de justiça: quem está em situação mais grave tem um direito mais forte à ajuda, mesmo que ajudá-lo renda menos saúde no total. O segundo é o dever de socorrer: diante de uma pessoa em perigo de morte, não se faz conta. Esse dever ganhou um nome, <strong>regra do resgate</strong> (<a href="#r-jonsen">Jonsen, 1986</a>).</p></div>
+        <div class="lb"><h4>Um exemplo</h4><p>Um bebê com uma doença rara que paralisa os músculos e um tratamento de milhões de reais. Caso real: em 2022, a Conitec avaliou uma terapia gênica para atrofia muscular espinhal com custo por QALY acima de R$ 880 mil, na comparação com um dos tratamentos que já existiam, e observou que não havia limiar definido para doenças ultrarraras (<a href="#r-rel793">Conitec, Relatório 793</a>). Pela regra geral, seria um "não". Para muita gente, um "não" a esse bebê é inaceitável.</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>O mesmo dinheiro, gasto de outro modo, evitaria mais sofrimento em pessoas que ninguém conhece. Ser conhecido não deveria ser motivo para passar na frente: quem perde com o "sim" também é gente, só não aparece (<a href="#r-mckie">McKie e Richardson, 2003</a>). Sobre o que a sociedade quer, as pesquisas são menos óbvias do que parece. Num levantamento com mais de 4 mil britânicos, houve apoio a dar prioridade a doenças graves, mas não a pagar mais por tratamentos de fim de vida nem por doenças raras só por serem raras (<a href="#r-linley">Linley e Hughes, 2013</a>).</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>Vários países ajustam a régua em vez de abandoná-la. O NICE, da Inglaterra, multiplica os QALYs por 1,2 ou por 1,7 quando a doença é mais grave (<a href="#r-nice">NICE, 2026</a>). A Conitec admite até 3 vezes o valor de referência em quatro situações (Parte 4) e deixou as ultrarraras para uma regra própria. Um detalhe que surpreende: mesmo com peso 1,7, um tratamento que custa seis vezes a referência continua acima dela.</p></div>
+      </div>
     </article>
 
     <article class="lim" id="lim-6">
       <h3><span class="num">6.</span> As suposições escondidas na multiplicação</h3>
-      <div class="lb"><h4>O problema</h4><p>"Tempo vezes qualidade" parece simples, mas só funciona se algumas suposições forem verdadeiras. Nem sempre são.</p></div>
-      <div class="lb"><h4>Três exemplos</h4><p><strong>Todo ano vale igual.</strong> A conta supõe que o décimo ano com dor pesa o mesmo que o primeiro. Para muita gente, não pesa: há estados que se aguentam por um tempo e não por uma vida. <strong>A ordem não importa.</strong> Melhorar aos poucos e piorar aos poucos dão o mesmo total, mas as pessoas não vivem as duas histórias do mesmo jeito. <strong>O desconto.</strong> Com 5% ao ano, um ganho daqui a 30 anos conta menos de um quarto. A vacina de hoje perde para o remédio de hoje.</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>Toda medida simplifica. As respostas de cada pessoa fogem dessas suposições, mas, quando se junta muita gente, as suposições se sustentam bem melhor (<a href="#r-tsuchiya">Tsuchiya e Dolan, 2005</a>). Sobre o desconto: se o dinheiro é descontado e a saúde não, as contas passam a favorecer sempre adiar o gasto. Por isso muitos defendem tratar os dois com a mesma lógica.</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>Mostra-se o resultado com mais de uma hipótese. A diretriz brasileira sugere um cenário sem desconto ao lado do principal. Há um debate em aberto sobre usar uma taxa menor para a saúde do que para o dinheiro (<a href="#r-claxton11">Claxton e colaboradores, 2011</a>). E questionários diferentes dão pesos diferentes para a mesma pessoa, o que é mais uma razão para toda análise dizer qual usou.</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>"Tempo vezes qualidade" parece simples, mas só funciona se algumas suposições forem verdadeiras. Nem sempre são.</p></div>
+        <div class="lb"><h4>Três exemplos</h4><p><strong>Todo ano vale igual.</strong> A conta supõe que o décimo ano com dor pesa o mesmo que o primeiro. Para muita gente, não pesa: há estados que se aguentam por um tempo e não por uma vida. <strong>A ordem não importa.</strong> Melhorar aos poucos e piorar aos poucos dão o mesmo total, mas as pessoas não vivem as duas histórias do mesmo jeito. <strong>O desconto.</strong> Com 5% ao ano, um ganho daqui a 30 anos conta menos de um quarto. A vacina de hoje perde para o remédio de hoje.</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>Toda medida simplifica. As respostas de cada pessoa fogem dessas suposições, mas, quando se junta muita gente, as suposições se sustentam bem melhor (<a href="#r-tsuchiya">Tsuchiya e Dolan, 2005</a>). Sobre o desconto: se o dinheiro é descontado e a saúde não, as contas passam a favorecer sempre adiar o gasto. Por isso muitos defendem tratar os dois com a mesma lógica.</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>Mostra-se o resultado com mais de uma hipótese. A diretriz brasileira sugere um cenário sem desconto ao lado do principal. Há um debate em aberto sobre usar uma taxa menor para a saúde do que para o dinheiro (<a href="#r-claxton11">Claxton e colaboradores, 2011</a>). E questionários diferentes dão pesos diferentes para a mesma pessoa, o que é mais uma razão para toda análise dizer qual usou.</p></div>
+      </div>
     </article>
 
     <article class="lim" id="lim-7">
       <h3><span class="num">7.</span> Pôr um preço ao lado de um ano de vida</h3>
-      <div class="lb"><h4>O problema</h4><p>Ao comparar um ano de vida saudável com um valor em reais, a conta aceita que existe um ponto em que ajudar alguém "custa caro demais". Para os críticos, o erro está aí, e não num detalhe técnico: cada pessoa tem direito ao cuidado de que precisa, e o benefício somado de muitas outras não compensa negar a ela esse cuidado. É uma objeção antiga a toda a ideia de maximizar a saúde total.</p></div>
-      <div class="lb"><h4>Um exemplo</h4><p>Um tratamento é recusado porque custa R$ 200 mil por QALY. Para quem precisava dele, a mensagem que chega é "a sua vida não vale R$ 200 mil". A recusa cai sobre uma pessoa com nome; o ganho prometido em troca, sobre desconhecidos.</p></div>
-      <div class="lb def"><h4>O que responde quem defende</h4><p>O valor de referência não é preço de ninguém. É uma estimativa de quanto custa, para o sistema, produzir um ano de vida saudável com o que ele já faz, e serve para comparar usos do mesmo dinheiro. Recusar a conta não faz o limite desaparecer: alguém continua ficando sem, só que sem regra conhecida. Quanto as pessoas <em>pagariam</em> por um QALY é outra pergunta, e os estudos que a fazem chegam a valores muito diferentes entre si (<a href="#r-ryen">Ryen e Svensson, 2015</a>).</p></div>
-      <div class="lb"><h4>O que se faz na prática</h4><p>No Brasil, a lei e o relatório da Conitec dizem que a custo-efetividade se combina com outros critérios. Na Justiça, pedidos de tratamento são discutidos a partir do direito de cada pessoa à saúde. O Supremo Tribunal Federal fixou condições para o fornecimento de medicamentos que não estão nas listas do SUS. Uma delas é mostrar que a decisão da Conitec de não incluir o medicamento é ilegal, que não houve pedido de inclusão ou que a análise demorou demais (<a href="#r-jud">Conitec, Judicialização</a>). A lógica do direito de cada pessoa e a lógica da comparação entre todos os pedidos convivem, em tensão permanente.</p></div>
+      <div class="lim-a">
+        <div class="lb"><h4>O problema</h4><p>Ao comparar um ano de vida saudável com um valor em reais, a conta aceita que existe um ponto em que ajudar alguém "custa caro demais". Para os críticos, o erro está aí, e não num detalhe técnico: cada pessoa tem direito ao cuidado de que precisa, e o benefício somado de muitas outras não compensa negar a ela esse cuidado. É uma objeção antiga a toda a ideia de maximizar a saúde total.</p></div>
+        <div class="lb"><h4>Um exemplo</h4><p>Um tratamento é recusado porque custa R$ 200 mil por QALY. Para quem precisava dele, a mensagem que chega é "a sua vida não vale R$ 200 mil". A recusa cai sobre uma pessoa com nome; o ganho prometido em troca, sobre desconhecidos.</p></div>
+      </div>
+      <div class="lim-b">
+        <div class="lb def"><h4>O que responde quem defende</h4><p>O valor de referência não é preço de ninguém. É uma estimativa de quanto custa, para o sistema, produzir um ano de vida saudável com o que ele já faz, e serve para comparar usos do mesmo dinheiro. Recusar a conta não faz o limite desaparecer: alguém continua ficando sem, só que sem regra conhecida. Quanto as pessoas <em>pagariam</em> por um QALY é outra pergunta, e os estudos que a fazem chegam a valores muito diferentes entre si (<a href="#r-ryen">Ryen e Svensson, 2015</a>).</p></div>
+        <div class="lb"><h4>O que se faz na prática</h4><p>No Brasil, a lei e o relatório da Conitec dizem que a custo-efetividade se combina com outros critérios. Na Justiça, pedidos de tratamento são discutidos a partir do direito de cada pessoa à saúde. O Supremo Tribunal Federal fixou condições para o fornecimento de medicamentos que não estão nas listas do SUS. Uma delas é mostrar que a decisão da Conitec de não incluir o medicamento é ilegal, que não houve pedido de inclusão ou que a análise demorou demais (<a href="#r-jud">Conitec, Judicialização</a>). A lógica do direito de cada pessoa e a lógica da comparação entre todos os pedidos convivem, em tensão permanente.</p></div>
+      </div>
     </article>
 
     <div class="note">
@@ -1598,6 +1760,7 @@ const Calc=(function(){
     document.title=v==='jogo'?'Plenário · '+TITLE:TITLE;
     bar.dataset.mode=v;
     bar.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
+    $('regua').hidden=v!=='guia';
     if(first){if(v==='jogo')instant(()=>window.scrollTo(0,0));}
     else{
       const toT=t&&t!==$(v)&&(id==='topo'||v==='guia'||pos[v]===null),back=last[v];
@@ -1615,11 +1778,12 @@ const Calc=(function(){
   function onScroll(){
     ticking=false;
     if(view)pos[view]=window.scrollY;
-    const head=view==='jogo'?$('jogo').querySelector('header'):document.querySelector('.hero .toc');
+    const head=view==='jogo'?$('jogo').querySelector('header'):document.querySelector('.hero .sumario');
     bar.classList.toggle('on',head.getBoundingClientRect().bottom<0);
     if(view!=='guia')return;
     const max=document.documentElement.scrollHeight-innerHeight;
     $('barProg').style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    rlAtual();
     let k=-1;secEl.forEach((el,i)=>{if(el.getBoundingClientRect().top<=innerHeight*.3)k=i;});
     if(scrollY>=max-2)k=secEl.length-1;
     if(k===cur)return;
@@ -1797,7 +1961,140 @@ const Calc=(function(){
   $('gRestart').addEventListener('click',toStart);
   // para os testes automatizados (tests/): estado da partida em curso
   window.__plenario={get G(){return G;},get cfg(){return cfg;},Calc};
+
+  /* ---------- Abertura: tempo × qualidade, com o canto do retângulo arrastável ---------- */
+  (function(){
+    const fig=$('heroFig'),svg=$('heroSvg'),A=$('hAnos'),Q=$('hQual'),B=$('hB'),M=$('hM'),L=$('hBl'),X=$('hBx'),H=$('hH');
+    const X0=140,Y0=196,PX=70,PY=160,f2=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
+    const anos=a=>f2.format(a)+(a>=2?' anos':' ano'),qaly=v=>f2.format(v)+(v>=2?' QALYs':' QALY');
+    function draw(){
+      const a=+A.value,q=+Q.value,w=a*PX,h=q*PY,y=Y0-h,v=Math.round(a*q*1000)/1000;
+      B.setAttribute('width',w);B.setAttribute('height',h);B.setAttribute('y',y);
+      M.setAttribute('width',Math.max(0,w-1));M.setAttribute('height',Math.max(0,h-1));M.setAttribute('y',y+.5);
+      const dentro=w>=64&&h>=26;L.textContent=qaly(v);L.setAttribute('x',X0+w/2);L.setAttribute('y',dentro?y+h/2+5:y-8);L.classList.toggle('fora',!dentro);
+      X.textContent=anos(a);X.setAttribute('x',X0+w/2);H.setAttribute('transform','translate('+(X0+w)+','+y+')');
+      $('hAnosV').textContent=anos(a);$('hQualV').textContent=f2.format(q);
+      const cmp=Math.abs(v-1)<1e-9?'a mesma área do ano com saúde plena, a mesma quantidade de saúde.':v>1?'mais área, e mais saúde, que um ano com saúde plena.':'menos área, e menos saúde, que um ano com saúde plena.';
+      $('heroFrase').textContent=anos(a)+' × '+f2.format(q)+' = '+qaly(v)+': '+cmp;
+    }
+    function arrasta(e){
+      const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const c=pt.matrixTransform(svg.getScreenCTM().inverse());
+      A.value=Math.min(3.5,Math.max(.5,Math.round((c.x-X0)/PX*2)/2));Q.value=Math.min(1,Math.max(.05,Math.round((Y0-c.y)/PY*20)/20));draw();
+    }
+    H.addEventListener('pointerdown',e=>{e.preventDefault();H.setPointerCapture(e.pointerId);fig.classList.add('arrasta');});
+    H.addEventListener('pointermove',e=>{if(H.hasPointerCapture(e.pointerId))arrasta(e);});
+    const solta=()=>fig.classList.remove('arrasta');H.addEventListener('pointerup',solta);H.addEventListener('pointercancel',solta);
+    A.addEventListener('input',draw);Q.addEventListener('input',draw);
+    $('heroCtl').hidden=false;fig.classList.add('vivo');draw();
+  })();
+
+  /* ---------- Notas de margem: a referência completa ao lado da primeira citação de cada seção ---------- */
+  (function(){
+    const refs={};
+    document.querySelectorAll('#refs li[id]').forEach(li=>{const c=li.cloneNode(true);c.querySelectorAll('a').forEach(a=>a.remove());
+      let t=c.textContent.replace(/\s+/g,' ').replace(/\s*(PMID|PMCID)\b.*$/,'').replace(/[\s.;:,]+$/,'').trim();if(t.length>190)t=t.slice(0,185).replace(/\s+\S*$/,'')+'…';refs[li.id]=t+'.';});
+    document.querySelectorAll('#guia section.band').forEach(sec=>{
+      if(/^(refs|glossario|sobre|plenario)$/.test(sec.id))return;const vistos=new Set();
+      sec.querySelectorAll('.prose > p a[href^="#r-"], .prose > ul > li a[href^="#r-"]').forEach(a=>{
+        const id=a.hash.slice(1);if(!refs[id]||vistos.has(id)||a.closest('.two,.lim,.note,.vant'))return;vistos.add(id);
+        const n=document.createElement('span');n.className='lado';n.setAttribute('aria-hidden','true');n.textContent=refs[id];a.after(n);
+        const on=()=>n.classList.add('on'),off=()=>n.classList.remove('on');
+        a.addEventListener('mouseenter',on);a.addEventListener('mouseleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
+      });
+    });
+  })();
+
+  /* ---------- Glossário ao toque: quando um termo volta numa parte posterior, a definição abre ali mesmo ---------- */
+  (function(){
+    if(!HTMLElement.prototype.hasOwnProperty('popover'))return;
+    const def={};document.querySelectorAll('#glossario dt').forEach(dt=>{def[dt.textContent]=dt.nextElementSibling.textContent;});
+    const T=[['custo de oportunidade','Custo de oportunidade'],['limiar','Limiar de custo-efetividade'],['tarifa','Tarifa'],['valoração','Valoração'],
+      ['RCEI','RCEI (ICER)'],['dominante','Dominante / dominado'],['dominado','Dominante / dominado'],['consulta pública','Consulta pública'],
+      ['impacto orçamentário','Impacto orçamentário'],['taxa de desconto','Taxa de desconto'],['troca de tempo','Troca de tempo (TTO)'],
+      ['aposta padrão','Aposta padrão (standard gamble)'],['EQ-5D','EQ-5D'],['Conitec','Conitec'],['NICE','NICE'],['regra do resgate','Regra do resgate'],
+      ['anos? de vida ganhos?','Ano de vida ganho'],['análise de custo-efetividade','Análise de custo-efetividade'],['evLY','evLY'],['DALY','DALY'],['WELLBY','WELLBY']]
+      .filter(t=>def[t[1]]).map(([pat,dt])=>({dt,re:new RegExp('(?<![\\p{L}\\p{N}-])(?:'+pat+')(?![\\p{L}\\p{N}-])','u'+(/[A-Z]/.test(pat)?'':'i'))}));
+    const PART=['problema','qaly','peso','decisao','vantagens','limitacoes','alternativas'].map($);
+    const FORA='a,button,h1,h2,h3,h4,summary,label,svg,figure,.conta,.panel,.tiles,.lado,.eyebrow,.tag-ilu,.tag-real,.sumario';
+    function primeiro(sec,re){
+      const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT);let n;
+      while((n=w.nextNode())){const m=re.exec(n.data);if(m&&!n.parentElement.closest(FORA))return {n,m};}
+      return null;
+    }
+    const pop=document.createElement('div');pop.id='glossPop';pop.setAttribute('popover','');pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Definição do glossário');pop.tabIndex=-1;
+    pop.innerHTML='<p class="gp-t"></p><p class="gp-d"></p><p class="gp-l"><a href="#glossario">Ver o glossário completo</a></p>';
+    $('guia').appendChild(pop);
+    let aberto=null,fechou={b:null,t:0};
+    function pos(){if(!aberto)return;const r=aberto.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+      let y=r.bottom+8;if(y+h>innerHeight-12&&r.top-h-8>12)y=r.top-h-8;
+      pop.style.left=Math.round(Math.min(Math.max(16,r.left),innerWidth-w-16))+'px';pop.style.top=Math.round(y)+'px';}
+    pop.addEventListener('toggle',e=>{if(e.newState==='closed'&&aberto){const b=aberto;aberto=null;b.setAttribute('aria-expanded','false');fechou={b,t:Date.now()};if(pop.contains(document.activeElement)||document.activeElement===document.body)b.focus({preventScroll:true});}});
+    pop.querySelector('a').addEventListener('click',()=>pop.hidePopover());
+    function abre(b,teclado){
+      if(fechou.b===b&&Date.now()-fechou.t<350)return;
+      if(aberto===b){pop.hidePopover();return;}
+      if(aberto)pop.hidePopover();
+      pop.querySelector('.gp-t').textContent=b.dataset.dt;pop.querySelector('.gp-d').textContent=def[b.dataset.dt];
+      aberto=b;b.setAttribute('aria-expanded','true');pop.showPopover();pos();if(teclado)pop.focus({preventScroll:true});
+    }
+    const ini={};T.forEach(t=>{ini[t.dt+t.re]=PART.findIndex(sec=>sec&&t.re.test(sec.textContent));});
+    PART.forEach((sec,i)=>{if(!sec)return;T.forEach(t=>{
+      const k=ini[t.dt+t.re];if(k<0||i<=k)return;const r=primeiro(sec,t.re);if(!r)return;
+      const n=r.n.splitText(r.m.index);n.splitText(r.m[0].length);
+      const b=document.createElement('button');b.type='button';b.className='termo';b.dataset.dt=t.dt;b.textContent=n.data;
+      b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','glossPop');b.setAttribute('aria-label',n.data+': ver definição');
+      b.addEventListener('click',e=>abre(b,e.detail===0));n.replaceWith(b);
+    });});
+    let f=false;window.addEventListener('scroll',()=>{if(aberto&&!f){f=true;requestAnimationFrame(()=>{f=false;pos();});}},{passive:true});
+    window.addEventListener('resize',pos);
+  })();
+
+  /* ---------- Régua de leitura: acompanha a rolagem; marca as sete partes e os interativos; clicar ou arrastar leva até lá ---------- */
+  const RL=$('regua'),PARTES=[...document.querySelectorAll('.sumario ol a')].map(a=>({el:$(a.hash.slice(1)),n:a.querySelector('.n').textContent,t:a.querySelector('.tt').textContent}));
+  const INTS=[...document.querySelectorAll('#guia .inter')];
+  RL.innerHTML='<div class="rl-trilho"><div class="rl-feito"></div>'+INTS.map(()=>'<i class="rl-int"></i>').join('')+'</div>'+
+    PARTES.map((p,i)=>'<div class="rl-marca" data-i="'+i+'"><span class="rl-n">'+p.n+'</span><span class="rl-nome"><b>'+p.n+'</b>'+esc(p.t)+'</span></div>').join('')+'<div class="rl-cursor"></div>';
+  const rlMarcas=[...RL.querySelectorAll('.rl-marca')],rlInts=[...RL.querySelectorAll('.rl-int')],rlFeito=RL.querySelector('.rl-feito'),rlCur=RL.querySelector('.rl-cursor');
+  const barMarcas=PARTES.map(()=>{const b=document.createElement('b');$('barProg').parentNode.appendChild(b);return b;});
+  let rlP=PARTES.map(()=>0),rlOn=-2;
+  const rlMax=()=>document.documentElement.scrollHeight-innerHeight;
+  function rlMedir(){
+    if($('guia').hidden)return;const max=rlMax();if(max<=0)return;
+    const fr=el=>Math.min(1,Math.max(0,(el.getBoundingClientRect().top+scrollY-64)/max));
+    rlP=PARTES.map(p=>fr(p.el));
+    rlMarcas.forEach((m,i)=>{m.style.top=(rlP[i]*100)+'%';});barMarcas.forEach((b,i)=>{b.style.left=(rlP[i]*100)+'%';});
+    rlInts.forEach((d,i)=>{d.style.top=(fr(INTS[i])*100)+'%';});
+    rlAtual();
+  }
+  function rlAtual(){
+    if(!rlMarcas.length||$('guia').hidden)return;
+    const max=rlMax(),p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    rlFeito.style.transform='scaleY('+p+')';rlCur.style.transform='translateY('+(p*RL.clientHeight)+'px)';
+    let k=-1;rlP.forEach((v,i)=>{if(p>=v-.002)k=i;});
+    if(k===rlOn)return;
+    rlOn=k;rlMarcas.forEach((m,i)=>m.classList.toggle('on',i===k));
+  }
+  function rlIr(cy,suave){const r=RL.getBoundingClientRect(),p=Math.min(1,Math.max(0,(cy-r.top)/r.height)),y=p*rlMax();
+    if(suave)window.scrollTo({top:y});else instant(()=>window.scrollTo(0,y));}
+  let rlArr=null;
+  RL.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();rlArr={y:e.clientY,mov:false,m:e.target.closest('.rl-marca')};RL.setPointerCapture(e.pointerId);});
+  RL.addEventListener('pointermove',e=>{if(!rlArr)return;if(!rlArr.mov&&Math.abs(e.clientY-rlArr.y)<4)return;rlArr.mov=true;rlIr(e.clientY,false);});
+  RL.addEventListener('pointerup',e=>{if(!rlArr)return;const a=rlArr;rlArr=null;if(a.mov)return;if(a.m)PARTES[+a.m.dataset.i].el.scrollIntoView();else rlIr(e.clientY,true);});
+  RL.addEventListener('pointercancel',()=>{rlArr=null;});
+  let rlRaf=0;const rlPede=()=>{if(!rlRaf)rlRaf=requestAnimationFrame(()=>{rlRaf=0;rlMedir();});};
+  if('ResizeObserver' in window)new ResizeObserver(rlPede).observe($('guia'));
+  window.addEventListener('resize',rlPede);window.addEventListener('load',rlPede);
+  if(document.fonts)document.fonts.ready.then(rlPede);
+
+  /* ---------- Aberturas de seção: a régua se desenha quando entra na tela ---------- */
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('rv');
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visto');io.unobserve(en.target);}}),{threshold:.9});
+    document.querySelectorAll('.hero .eyebrow,.band>.wrap>.eyebrow:first-child,.band>.wrap>.prose>.eyebrow:first-child').forEach(el=>{el.classList.add('abre');io.observe(el);});
+  }
+
   route();
+  rlMedir();
 })();
 </script>
 </body>
